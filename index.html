@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МД Атлас — Механизмы действия лекарственных средств</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f9fc;
+  --bg2: #ffffff;
+  --bg3: #eef3f8;
+  --surface: #ffffff;
+  --surface2: #f3f6fa;
+  --border: rgba(30,60,100,0.10);
+  --border2: rgba(30,60,100,0.18);
+  --blue: #2a6ba0;
+  --blue-light: #3b8bd4;
+  --blue-dim: rgba(59,139,212,0.10);
+  --teal: #0d7555;
+  --teal-light: #1d9e75;
+  --teal-dim: rgba(29,158,117,0.10);
+  --amber: #b57a15;
+  --amber-accent: #ef9f27;
+  --amber-dim: rgba(239,159,39,0.12);
+  --coral: #b54820;
+  --coral-accent: #d85a30;
+  --coral-dim: rgba(216,90,48,0.10);
+  --purple: #4b42a0;
+  --purple-accent: #7f77dd;
+  --purple-dim: rgba(127,119,221,0.10);
+  --pink: #993556;
+  --pink-accent: #d4537e;
+  --pink-dim: rgba(212,83,126,0.10);
+  --text: #1a2b42;
+  --text2: #5a6b82;
+  --text3: #8a9bb0;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-sans); font-weight: 400;
+  line-height: 1.6; min-height: 100vh; overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(30,60,100,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,60,100,0.025) 1px, transparent 1px);
+  background-size: 48px 48px; pointer-events: none; z-index: 0;
+}
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 60px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--blue-dim); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-text { font-family: var(--font-serif); font-size: 18px; color: var(--text); letter-spacing: -0.01em; }
+.nav-logo-text span { color: var(--blue-light); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--text2); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 12px; width: 220px;
+  transition: border-color 0.2s;
+}
+.nav-search:focus-within { border-color: var(--blue-light); background: white; }
+.nav-search input {
+  background: none; border: none; outline: none;
+  color: var(--text); font-family: var(--font-sans);
+  font-size: 13px; width: 100%;
+}
+.nav-search input::placeholder { color: var(--text3); }
+
+.hero { position: relative; padding: 6rem 2rem 4rem; text-align: center; overflow: hidden; }
+.hero-orb {
+  position: absolute; top: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(59,139,212,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--blue-dim); border: 1px solid var(--border2);
+  border-radius: 99px; padding: 4px 14px;
+  font-size: 12px; font-weight: 500; color: var(--blue);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--text); margin: 0 auto 1.25rem; max-width: 720px;
+}
+.hero h1 em { font-style: italic; color: var(--blue); }
+.hero-sub { font-size: 1.05rem; color: var(--text2); max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.7; }
+
+.search-wrap { max-width: 540px; margin: 0 auto 2rem; position: relative; }
+.search-wrap input {
+  width: 100%; background: var(--surface);
+  border: 1px solid var(--border2); border-radius: 12px;
+  padding: 14px 50px 14px 20px;
+  font-size: 15px; font-family: var(--font-sans); color: var(--text); outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-wrap input::placeholder { color: var(--text3); }
+.search-wrap input:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59,139,212,0.12); }
+.search-wrap svg { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text3); pointer-events: none; }
+
+.filter-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+.pill {
+  padding: 6px 16px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text2); font-size: 13px; font-family: var(--font-sans);
+  font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.pill:hover { border-color: var(--border2); color: var(--text); background: var(--bg3); }
+.pill.active { background: var(--blue-dim); border-color: var(--blue-light); color: var(--blue); }
+
+.section-label { font-family: var(--font-mono); font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1.5rem; padding: 0 2rem; }
+
+.modules-section { padding: 0 2rem 5rem; position: relative; z-index: 1; }
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+}
+.module-card {
+  background: var(--bg2); padding: 1.5rem;
+  cursor: pointer; transition: background 0.2s;
+  text-decoration: none; display: block; position: relative; overflow: hidden;
+}
+.module-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--accent-color, transparent);
+  opacity: 0; transition: opacity 0.2s;
+}
+.module-card:hover { background: var(--bg3); }
+.module-card:hover::before { opacity: 1; }
+.module-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+.module-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.module-badge { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 4px; font-weight: 500; }
+.module-card h3 { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; line-height: 1.35; }
+.module-card p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.module-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1.25rem; }
+.module-count { font-family: var(--font-mono); font-size: 11px; color: var(--text3); }
+.module-arrow { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text3); transition: all 0.2s; }
+.module-card:hover .module-arrow { border-color: var(--border2); color: var(--text); }
+
+.how-strip {
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: var(--surface); padding: 3rem 2rem; margin-bottom: 5rem;
+  position: relative; z-index: 1;
+}
+.how-strip-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.how-step { display: flex; flex-direction: column; gap: 0.75rem; }
+.how-step-num { font-family: var(--font-mono); font-size: 11px; color: var(--text3); letter-spacing: 0.1em; }
+.how-step-dot { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.how-step h4 { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.3; }
+.how-step p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+.module-page { display: none; position: relative; z-index: 1; }
+.module-page.active { display: block; }
+.module-header { padding: 2.5rem 2rem 2rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+.breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text3); margin-bottom: 1.25rem; cursor: pointer; }
+.breadcrumb:hover span { color: var(--text2); }
+.module-header h2 { font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.5rem; }
+.module-header-sub { font-size: 14px; color: var(--text2); }
+
+.step-player { padding: 2rem; max-width: 900px; }
+.step-tabs { display: flex; gap: 4px; margin-bottom: 2rem; background: var(--surface); border-radius: 10px; padding: 4px; width: fit-content; border: 1px solid var(--border); }
+.step-tab { padding: 8px 20px; border-radius: 7px; border: none; background: transparent; color: var(--text2); font-family: var(--font-sans); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.step-tab:hover { color: var(--text); }
+.step-tab.active { background: var(--blue-dim); color: var(--blue); }
+
+.step-content { display: none; }
+.step-content.active { display: block; }
+
+.anim-canvas { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 1.5rem; min-height: 320px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+.info-card h4 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
+.info-card p { font-size: 13px; color: var(--text2); line-height: 1.7; }
+.info-card .formula { font-family: var(--font-mono); font-size: 12px; color: var(--blue); background: var(--blue-dim); border: 1px solid var(--border2); border-radius: 6px; padding: 8px 12px; margin-top: 0.75rem; display: block; }
+
+.step-nav { display: flex; align-items: center; gap: 12px; margin-top: 1.5rem; }
+.step-nav button { padding: 8px 20px; border-radius: 8px; border: 1px solid var(--border2); background: var(--surface); color: var(--text2); font-family: var(--font-sans); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+.step-nav button:hover:not(:disabled) { background: var(--bg3); color: var(--text); border-color: var(--blue-light); }
+.step-nav button.primary { background: var(--blue); color: white; border-color: var(--blue); }
+.step-nav button.primary:hover:not(:disabled) { background: var(--blue-light); }
+.step-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-dots { display: flex; gap: 6px; flex: 1; justify-content: center; }
+.step-dot { width: 6px; height: 6px; border-radius: 3px; background: var(--border2); transition: all 0.3s; }
+.step-dot.active { width: 20px; background: var(--blue-light); }
+
+.cascade-panel { padding: 2rem; border-left: 1px solid var(--border); background: var(--surface); }
+.cascade-title { font-family: var(--font-mono); font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
+.cascade-node { display: flex; gap: 12px; position: relative; }
+.cascade-node:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 32px; bottom: -8px; width: 1px; background: var(--border); }
+.cascade-node + .cascade-node { margin-top: 8px; }
+.cascade-dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; font-family: var(--font-mono); color: var(--text3); background: var(--surface); transition: all 0.3s; z-index: 1; }
+.cascade-dot.active { background: var(--blue-dim); border-color: var(--blue-light); color: var(--blue); }
+.cascade-info { padding: 4px 0 16px; }
+.cascade-level { font-size: 10px; font-family: var(--font-mono); color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+.cascade-text { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.cascade-text.active { color: var(--text); font-weight: 500; }
+
+.main-layout { display: grid; grid-template-columns: 1fr 300px; min-height: calc(100vh - 60px); }
+.content-area { border-right: 1px solid var(--border); background: var(--bg); }
+
+.slider-wrap { position: relative; height: 280px; border-radius: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); margin-bottom: 1rem; user-select: none; }
+.slider-panel { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; width: 100%; padding: 1rem; }
+.slider-panel.after { clip-path: inset(0 50% 0 0); background: rgba(29,158,117,0.05); transition: clip-path 0.05s; }
+.slider-panel.before { clip-path: inset(0 0 0 50%); background: rgba(216,90,48,0.05); transition: clip-path 0.05s; }
+.slider-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--text3); cursor: ew-resize; transition: left 0.05s; display: flex; align-items: center; justify-content: center; z-index: 10; }
+.slider-handle::after { content: '⟷'; position: absolute; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text2); box-shadow: 0 2px 8px rgba(30,60,100,0.08); }
+.panel-label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 4px; }
+
+.drug-table { padding: 2rem; overflow-x: auto; }
+.drug-compare { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 540px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.drug-compare th { background: var(--bg3); padding: 10px 14px; text-align: left; color: var(--text2); font-weight: 500; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.drug-compare td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+.drug-compare tr:last-child td { border-bottom: none; }
+.drug-compare tr:hover td { background: var(--bg3); }
+.drug-compare td:first-child { color: var(--text); font-weight: 500; }
+
+@keyframes fade-in-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fade-in-up 0.4s ease both; }
+
+footer { border-top: 1px solid var(--border); background: var(--surface); padding: 2rem; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text3); position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .cascade-panel { border-left: none; border-top: 1px solid var(--border); }
+  .how-strip-inner { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  nav .nav-links { display: none; }
+  .nav-search { width: 160px; }
+  .modules-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="showHome(); return false;">
+    <div class="nav-logo-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="3" fill="#3b8bd4"/>
+        <circle cx="8" cy="2" r="1.5" fill="#1d9e75"/>
+        <circle cx="8" cy="14" r="1.5" fill="#1d9e75"/>
+        <circle cx="2" cy="8" r="1.5" fill="#8a9bb0"/>
+        <circle cx="14" cy="8" r="1.5" fill="#8a9bb0"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">МД<span>Атлас</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#modules" onclick="showHome()">Группы</a></li>
+    <li><a href="#">О проекте</a></li>
+    <li><a href="#">Источники</a></li>
+  </ul>
+  <div class="nav-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="МНН или группа..." oninput="filterModules(this.value)">
+  </div>
+</nav>
+
+<div id="home-page">
+  <section class="hero">
+    <div class="hero-orb"></div>
+    <div class="hero-badge">
+      <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" fill="#3b8bd4"/></svg>
+      Образовательная платформа · Медицина
+    </div>
+    <h1>Механизмы действия<br><em>лекарственных средств</em></h1>
+    <p class="hero-sub">Интерактивные анимации от молекулярного уровня до клинического эффекта. Для студентов 3–6 курса, интернов и ординаторов.</p>
+    <div class="search-wrap">
+      <input type="text" placeholder="Найдите препарат или группу…" oninput="filterModules(this.value)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </div>
+    <div class="filter-pills">
+      <button class="pill active" onclick="setFilter('all', this)">Все системы</button>
+      <button class="pill" onclick="setFilter('cvs', this)">Сердечно-сосудистая</button>
+      <button class="pill" onclick="setFilter('cns', this)">ЦНС</button>
+      <button class="pill" onclick="setFilter('endo', this)">Эндокринная</button>
+      <button class="pill" onclick="setFilter('resp', this)">Дыхательная</button>
+      <button class="pill" onclick="setFilter('abx', this)">Противомикробные</button>
+      <button class="pill" onclick="setFilter('onco', this)">Онкология</button>
+    </div>
+  </section>
+
+  <div class="how-strip">
+    <div class="how-strip-inner">
+      <div class="how-step">
+        <div class="how-step-dot" style="background:var(--blue-dim);border:1px solid var(--border2)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b8bd4" stroke-width="2"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="4 2"/></svg>
+        </div>
+        <div class="how-step-num">01 / молекулярный</div>
+        <h4>Рецептор и лиганд</h4>
+        <p>Связывание препарата, конформационные изменения, активация каскада</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-dot" style="background:var(--teal-dim);border:1px solid var(--border2)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d9e75" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>
+        </div>
+        <div class="how-step-num">02 / клеточный</div>
+        <h4>Мессенджеры и каскады</h4>
+        <p>цАМФ, Ca²⁺, IP₃, ионные токи, изменение генной экспрессии</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-dot" style="background:var(--amber-dim);border:1px solid var(--border2)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef9f27" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+        </div>
+        <div class="how-step-num">03 / тканевый</div>
+        <h4>Патоморфология</h4>
+        <p>Гистологические изменения до и после терапии, функциональный ответ</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-dot" style="background:var(--coral-dim);border:1px solid var(--border2)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d85a30" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="how-step-num">04 / системный</div>
+        <h4>Клинический эффект</h4>
+        <p>Терапевтический ответ, нежелательные эффекты, показания</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="modules-section" id="modules">
+    <div class="section-label">Фармакологические группы</div>
+    <div class="modules-grid" id="modules-grid"></div>
+  </section>
+
+  <footer>
+    <span>МД Атлас · Образовательная платформа по фармакологии</span>
+    <span>Данные основаны на WHO Model List, клинических руководствах, PubMed</span>
+  </footer>
+</div>
+
+<div id="module-page" class="module-page">
+  <div class="module-header">
+    <div class="breadcrumb" onclick="showHome()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>Все группы</span>
+      <span style="color:var(--border2)">·</span>
+      <span id="module-system-label"></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:0.5rem">
+      <div id="module-icon-header" class="module-icon" style="width:48px;height:48px;border-radius:12px"></div>
+      <div>
+        <h2 id="module-title-header"></h2>
+        <p class="module-header-sub" id="module-subtitle-header"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <div class="content-area">
+      <div style="padding:1.5rem 2rem 0">
+        <div class="step-tabs">
+          <button class="step-tab active" onclick="openTab('mechanism', this)">Механизм действия</button>
+          <button class="step-tab" onclick="openTab('patho', this)">Патоморфология</button>
+          <button class="step-tab" onclick="openTab('drugs', this)">Препараты группы</button>
+        </div>
+      </div>
+
+      <div id="tab-mechanism" class="step-content active step-player">
+        <div id="anim-canvas" class="anim-canvas"></div>
+        <div id="step-info" class="info-card fade-in"></div>
+        <div class="step-nav">
+          <button onclick="prevStep()" id="btn-prev">← Назад</button>
+          <div class="step-dots" id="step-dots"></div>
+          <button onclick="nextStep()" id="btn-next" class="primary">Далее →</button>
+        </div>
+      </div>
+
+      <div id="tab-patho" class="step-content" style="padding:2rem;max-width:640px">
+        <p id="patho-caption" style="font-size:14px;color:var(--text2);margin-bottom:1.25rem;line-height:1.7"></p>
+        <div class="slider-wrap" id="patho-slider"></div>
+        <p style="font-size:12px;color:var(--text3)">← Перетащите для сравнения →</p>
+      </div>
+
+      <div id="tab-drugs" class="step-content drug-table"></div>
+    </div>
+
+    <div class="cascade-panel">
+      <div class="cascade-title">Каскад МД</div>
+      <div id="cascade-nodes"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   MODULES DATA — Pharmaceutical MOA Atlas
+   Format: 4-step mechanism + patho slider + drug table
+═══════════════════════════════════════════════════════════════ */
+
+const MODULES = {
+
+/* ────────────────────────────────────────────
+   CARDIOVASCULAR SYSTEM
+──────────────────────────────────────────── */
+
+beta: {
+  title: 'β-адреноблокаторы',
+  sub: 'Конкурентная блокада β-адренорецепторов',
+  system: 'Сердечно-сосудистая система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#3b8bd4',
+      title:'Конкурентная блокада β₁-рецептора',
+      text:'Метопролол конкурентно связывается с β₁-адренорецептором кардиомиоцита, вытесняя адреналин. Рецептор остаётся в неактивной конформации — связывание с Gs-белком не происходит.',
+      formula:'ЛС + β₁R → [ЛС·β₁R] → аденилатциклаза НЕ активируется',
+      svg: svgReceptorBlock('β₁-рецептор','Метопролол','АДР','#3b8bd4')
+    },
+    {
+      level:'Клеточный уровень', color:'#1d9e75',
+      title:'Снижение цАМФ и Ca²⁺-входа',
+      text:'Без активации Gs → аденилатциклаза не работает → цАМФ не синтезируется → ПКА неактивна → Ca²⁺-каналы L-типа не фосфорилируются → снижение силы и частоты сокращений.',
+      formula:'↓цАМФ → ↓ПКА → ↓фосфо-Ca²⁺-канала → ↓[Ca²⁺]i',
+      svg: svgCellCascade('цАМФ↓↓','ПКА','Ca²⁺-канал')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Регресс гипертрофии миокарда',
+      text:'Хроническая катехоламиновая стимуляция при ХСН → гипертрофия и апоптоз кардиомиоцитов. β-блокада уменьшает симпатическую нагрузку → обратное ремоделирование ЛЖ → улучшение диастолической функции.',
+      formula:'β-блокатор → ↓катехоламины → ↓гипертрофия → ↑ФВ ЛЖ (+5–10%)',
+      svg: svgOrganBeforeAfter('полость↓, стенка↑↑','полость N, стенка N','ФВ 25–35%','ФВ 35–50%')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Снижение смертности на 34%',
+      text:'Метаанализы крупных РКИ (MERIT-HF, CIBIS-II, COPERNICUS) — снижение общей смертности на 34–35% у пациентов с ХСН со сниженной ФВ.',
+      formula:'↓ЧСС + ↓АД + ↓О₂-потребность → ↓смертность −34% (NNT ≈ 25/год)',
+      svg: svgSystemic('β-адреноблокатор',['↓ЧСС 55–70','↓АД сист.','↓О₂-потребность'],[['↓Смертность','−34%'],['↓Госпитализации','−28%'],['↓ВСС','−41%']])
+    }
+  ],
+  patho: {
+    before:{label:'До терапии',note:'Концентрическая гипертрофия, ↓полость ЛЖ',color:'#d85a30',
+      svg:`<ellipse cx="60" cy="55" rx="42" ry="38" fill="none" stroke="#d85a30" stroke-width="2"/><ellipse cx="60" cy="55" rx="18" ry="16" fill="rgba(216,90,48,0.1)" stroke="#d85a30" stroke-width="1" stroke-dasharray="4 2"/>`},
+    after:{label:'После терапии',note:'Нормализация геометрии, регресс гипертрофии',color:'#1d9e75',
+      svg:`<ellipse cx="60" cy="55" rx="42" ry="38" fill="none" stroke="#1d9e75" stroke-width="2"/><ellipse cx="60" cy="55" rx="30" ry="26" fill="rgba(29,158,117,0.1)" stroke="#1d9e75" stroke-width="1" stroke-dasharray="4 2"/>`},
+    caption:'При ХСН β-блокаторы вызывают обратное ремоделирование левого желудочка в течение 6–12 месяцев терапии.'
+  },
+  drugs: {
+    cols:['МНН','Селективность','ВСА','T½, ч','Основное показание'],
+    rows:[
+      ['Метопролол','β₁-селективный','—','3–7','АГ, ИБС, ХСН'],
+      ['Бисопролол','β₁-высокоселективный','—','10–12','ХСН, АГ, аритмии'],
+      ['Карведилол','β₁+β₂+α₁','—','6–10','ХСН, пост-ИМ'],
+      ['Атенолол','β₁-селективный','—','6–9','АГ, стенокардия'],
+      ['Небиволол','β₁ + NO↑','—','10–12','АГ у пожилых'],
+      ['Пропранолол','Неселективный','+','3–6','Аритмии, тиреотоксикоз']
+    ]
+  }
+},
+
+acei: {
+  title: 'Ингибиторы АПФ / Сартаны',
+  sub: 'Блокада ренин-ангиотензиновой системы',
+  system: 'Сердечно-сосудистая система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#3b8bd4',
+      title:'Ингибиция АПФ / блокада AT₁',
+      text:'иАПФ (эналаприл) связывается с активным центром ангиотензинпревращающего фермента, предотвращая конверсию ангиотензина I в ангиотензин II. Сартаны (лозартан) блокируют AT₁-рецепторы напрямую.',
+      formula:'АТ-I ⇢ АПФ ⇢ АТ-II (заблокировано) | AT₁R + сартан → блокада',
+      svg: svgEnzymeBlock('АПФ','АТ-I','АТ-II','Эналаприл')
+    },
+    {
+      level:'Клеточный уровень', color:'#1d9e75',
+      title:'Снижение синтеза альдостерона и вазоконстрикции',
+      text:'↓АТ-II → ↓стимуляция AT₁-рецепторов гладкомышечных клеток сосудов → вазодилатация. ↓синтез альдостерона корой надпочечников → ↓реабсорбция Na⁺ и воды в канальцах.',
+      formula:'↓АТ-II → ↓AT₁R → ↓IP₃/DAG → ↓[Ca²⁺] → вазодилатация',
+      svg: svgCellCascade('АТ-II↓','AT₁R','Вазодилатация')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Обратное ремоделирование сердца и сосудов',
+      text:'АТ-II — мощный фактор роста кардиомиоцитов и фибробластов. Его блокада уменьшает гипертрофию ЛЖ, интерстициальный фиброз миокарда и неоинтимальную гиперплазию сосудистой стенки.',
+      formula:'↓АТ-II → ↓гипертрофия + ↓фиброз миокарда → ↑диастолическая функция',
+      svg: svgOrganBeforeAfter('фиброз, гипертрофия','регресс фиброза','ИММЛЖ ↑','ИММЛЖ N')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Снижение смертности при ХСН и пост-ИМ',
+      text:'Исследования SAVE, SOLVD, CONSENSUS — снижение смертности от ХСН на 16–27%. Замедление прогрессии диабетической и гипертонической нефропатии (RENAAL, IDNT).',
+      formula:'↓АД + ↓ОПСС + нефропротекция → ↓смертность, ↓прогрессия ХБП',
+      svg: svgSystemic('иАПФ / сартан',['↓АД','↓ОПСС','Нефропротекция'],[['↓Смертность ХСН','−23%'],['↓Прогрессия ХБП','−35%'],['↓Риск ИМ','−20%']])
+    }
+  ],
+  patho: {
+    before:{label:'Нелеченая АГ',note:'Гипертрофия ЛЖ, артериолосклероз',color:'#d85a30',
+      svg:`<ellipse cx="60" cy="55" rx="42" ry="38" fill="none" stroke="#d85a30" stroke-width="3"/><line x1="30" y1="28" x2="90" y2="28" stroke="#d85a30" stroke-width="1.5" stroke-dasharray="3 2"/><text x="60" y="58" text-anchor="middle" font-size="9" fill="#d85a30">ИММЛЖ ↑</text>`},
+    after:{label:'На иАПФ',note:'Регресс ГЛЖ через 6–12 мес',color:'#1d9e75',
+      svg:`<ellipse cx="60" cy="55" rx="42" ry="38" fill="none" stroke="#1d9e75" stroke-width="1.5"/><text x="60" y="58" text-anchor="middle" font-size="9" fill="#1d9e75">ИММЛЖ N</text>`},
+    caption:'иАПФ — единственный класс гипотензивных препаратов с доказанным ранним регрессом ГЛЖ (до снижения АД).'
+  },
+  drugs: {
+    cols:['МНН','Класс','T½, ч','Пролекарство','Показания'],
+    rows:[
+      ['Эналаприл','иАПФ','11','Да (→эналаприлат)','АГ, ХСН'],
+      ['Рамиприл','иАПФ','13–17','Да','АГ, ИБС, ХСН'],
+      ['Периндоприл','иАПФ','30–120','Да','АГ, ИБС, ХСН'],
+      ['Лизиноприл','иАПФ','12','Нет','АГ, ХСН, СД'],
+      ['Лозартан','Сартан (АРА)','6–9','Нет','АГ, ХСН, СД'],
+      ['Валсартан','Сартан (АРА)','6','Нет','АГ, ХСН, пост-ИМ'],
+      ['Телмисартан','Сартан (АРА)','24','Нет','АГ, высокий ССР'],
+      ['Ирбесартан','Сартан (АРА)','11–15','Нет','АГ, СД2 с нефропатией']
+    ]
+  }
+},
+
+ccb: {
+  title: 'Блокаторы кальциевых каналов',
+  sub: 'Ингибиция потенциал-зависимых Ca²⁺-каналов L-типа',
+  system: 'Сердечно-сосудистая система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#3b8bd4',
+      title:'Блокада L-типа Ca²⁺-канала',
+      text:'Дигидропиридины (амлодипин) и недигидропиридины (верапамил, дилтиазем) связываются с α₁-субъединицей Ca²⁺-канала L-типа в разных сайтах, предотвращая вход Ca²⁺ в клетку при деполяризации.',
+      formula:'ЛС + α₁-субъединица → канал в неактивной конформации',
+      svg: svgIonChannel('Ca²⁺-канал L-типа','Амлодипин')
+    },
+    {
+      level:'Клеточный уровень', color:'#1d9e75',
+      title:'Снижение [Ca²⁺]i в миоцитах',
+      text:'↓вход Ca²⁺ → ↓активация кальмодулина → ↓фосфорилирование лёгких цепей миозина (через MLCK) → расслабление гладкой мускулатуры сосудов. В кардиомиоцитах — ↓сократимости и автоматизма.',
+      formula:'↓[Ca²⁺]i → ↓MLCK-фосфо-миозин → релаксация',
+      svg: svgCellCascade('Ca²⁺↓','MLCK','↓Сокращение')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Вазодилатация vs кардиодепрессия',
+      text:'Дигидропиридины преимущественно действуют на сосуды (вазодилатация артериол → ↓ОПСС). Недигидропиридины блокируют каналы СА- и АВ-узлов → ↓ЧСС, ↓проведения. Селективность определяется структурой.',
+      formula:'Амлодипин: сосуды >> миокард | Верапамил: миокард > сосуды',
+      svg: svgOrganBeforeAfter('Вазоспазм','Вазодилатация','ОПСС ↑↑','ОПСС ↓')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Контроль АД и стенокардии',
+      text:'Снижение АД, антиангинальный эффект (ALLHAT — амлодипин равноэффективен тиазидам). Недигидропиридины — при наджелудочковых аритмиях, сохранной систолической функции.',
+      formula:'↓АД + ↓О₂-потребность миокарда + антиспастический эффект',
+      svg: svgSystemic('БКК',['↓АД','↓ОПСС','Антиангинальный'],[['↓Инсульт','−24%'],['↓Стенокардия','эффективно'],['ХСН','противопоказан (кроме амлодипина)']])
+    }
+  ],
+  patho: {
+    before:{label:'Вазоспазм',note:'Сужение просвета коронарной артерии',color:'#d85a30',
+      svg:`<circle cx="60" cy="55" r="40" fill="none" stroke="#d85a30" stroke-width="2"/><circle cx="60" cy="55" r="12" fill="rgba(216,90,48,0.2)" stroke="#d85a30" stroke-width="1"/><text x="60" y="58" text-anchor="middle" font-size="8" fill="#d85a30">просвет↓↓</text>`},
+    after:{label:'На БКК',note:'Расширение просвета, перфузия восстановлена',color:'#1d9e75',
+      svg:`<circle cx="60" cy="55" r="40" fill="none" stroke="#1d9e75" stroke-width="2"/><circle cx="60" cy="55" r="26" fill="rgba(29,158,117,0.1)" stroke="#1d9e75" stroke-width="1"/><text x="60" y="58" text-anchor="middle" font-size="8" fill="#1d9e75">просвет N</text>`},
+    caption:'При вариантной стенокардии (Принцметала) БКК — препараты первой линии.'
+  },
+  drugs: {
+    cols:['МНН','Группа','Селективность','T½, ч','Применение'],
+    rows:[
+      ['Амлодипин','ДГП','Сосуды >> миокард','35–50','АГ, стенокардия'],
+      ['Нифедипин','ДГП','Сосуды >> миокард','2–5','АГ (пролонги)'],
+      ['Фелодипин','ДГП','Сосуды','11–16','АГ'],
+      ['Верапамил','Не-ДГП','Миокард, АВ-узел','4–12','СВТ, АГ'],
+      ['Дилтиазем','Не-ДГП','Миокард, сосуды','3–5','АГ, стенокардия, СВТ']
+    ]
+  }
+},
+
+diur: {
+  title: 'Диуретики',
+  sub: 'Петлевые, тиазидные, калийсберегающие',
+  system: 'Сердечно-сосудистая система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#3b8bd4',
+      title:'Блокада транспортёров в нефроне',
+      text:'Петлевые (фуросемид) блокируют Na⁺/K⁺/2Cl⁻-котранспортёр толстой части восходящего колена петли Генле. Тиазиды — Na⁺/Cl⁻-котранспортёр дистального канальца. Спиронолактон — антагонист минералокортикоидных рецепторов.',
+      formula:'Фуросемид ⊣ NKCC2 | Тиазид ⊣ NCC | Спиронолактон ⊣ MRα',
+      svg: svgEnzymeBlock('NKCC2-транспортёр','Na⁺/K⁺/2Cl⁻','Реабсорбция ⊣','Фуросемид')
+    },
+    {
+      level:'Клеточный уровень', color:'#1d9e75',
+      title:'Нарушение реабсорбции Na⁺ и осмоса',
+      text:'Блокада NKCC2 → Na⁺ остаётся в просвете канальца → нарушается градиент осмолярности в мозговом веществе → уменьшается реабсорбция воды в собирательных трубочках → усиление диуреза.',
+      formula:'↓Na⁺-реабсорбция → ↓осмотический градиент → ↑диурез',
+      svg: svgCellCascade('Na⁺↑ в просвете','↓осм.градиент','↑Диурез')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Уменьшение ОЦК и отёков',
+      text:'Снижение объёма циркулирующей крови и внеклеточной жидкости → уменьшение венозного возврата → ↓преднагрузка. При ХСН — регресс периферических и центральных отёков, уменьшение гидроторакса/асцита.',
+      formula:'↓ОЦК → ↓преднагрузка → ↓конечно-диастолическое давление ЛЖ',
+      svg: svgOrganBeforeAfter('Застой в МКК, отёки','Уменьшение отёков','ЦВД ↑','ЦВД N')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Симптоматика ХСН, АД, профилактика',
+      text:'Петлевые — препараты первого выбора при острой декомпенсации ХСН. Тиазиды снижают смертность от инсульта (ALLHAT). Спиронолактон — ↓смертность при ХСН III–IV ФК (RALES −30%).',
+      formula:'Петлевые: острая ХСН; Тиазиды: АГ; Спиронолактон: ХСН (−30%)',
+      svg: svgSystemic('Диуретик',['↓ОЦК','↓АД','↓Отёки'],[['ALLHAT (тиазид)','↓инсульт −18%'],['RALES (спиро)','↓смерт. −30%'],['Острая ХСН','препарат №1']])
+    }
+  ],
+  patho: {
+    before:{label:'Декомпенсация ХСН',note:'Отёки, гидроторакс, асцит',color:'#d85a30',
+      svg:`<rect x="20" y="30" width="80" height="50" rx="6" fill="rgba(216,90,48,0.1)" stroke="#d85a30" stroke-width="2"/><line x1="30" y1="45" x2="90" y2="45" stroke="#d85a30" stroke-width="1" stroke-dasharray="2 2"/><line x1="30" y1="55" x2="90" y2="55" stroke="#d85a30" stroke-width="1" stroke-dasharray="2 2"/><line x1="30" y1="65" x2="90" y2="65" stroke="#d85a30" stroke-width="1" stroke-dasharray="2 2"/><text x="60" y="95" text-anchor="middle" font-size="8" fill="#d85a30">жидкость↑↑</text>`},
+    after:{label:'На диуретиках',note:'Восстановление нормоволемии',color:'#1d9e75',
+      svg:`<rect x="20" y="30" width="80" height="50" rx="6" fill="rgba(29,158,117,0.05)" stroke="#1d9e75" stroke-width="1.5"/><text x="60" y="60" text-anchor="middle" font-size="9" fill="#1d9e75">норма</text>`},
+    caption:'Быстрое уменьшение отёков и одышки — главный симптоматический эффект петлевых диуретиков.'
+  },
+  drugs: {
+    cols:['МНН','Класс','Точка приложения','T½, ч','Применение'],
+    rows:[
+      ['Фуросемид','Петлевой','Петля Генле (NKCC2)','1–2','Острая ХСН, отёки'],
+      ['Торасемид','Петлевой','Петля Генле','3–4','ХСН (предпочтителен)'],
+      ['Гидрохлоротиазид','Тиазид','Дистальный канальц','6–15','АГ'],
+      ['Индапамид','Тиазидоподобный','Дистальный канальц','14–18','АГ'],
+      ['Спиронолактон','К⁺-сберегающий','MR антагонист','1,5 (актив. мет. до 20)','ХСН, первич. гиперальд.'],
+      ['Эплеренон','К⁺-сберегающий','MR антагонист (селект.)','4–6','Пост-ИМ с ХСН'],
+      ['Ацетазоламид','Ингиб. карб.ангидр.','Проксим. канальц','6–9','Глаукома, горная болезнь']
+    ]
+  }
+},
+
+anticoag: {
+  title: 'Антикоагулянты / Антиагреганты',
+  sub: 'Блокада факторов свёртывания и агрегации тромбоцитов',
+  system: 'Сердечно-сосудистая система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#3b8bd4',
+      title:'Разные мишени в каскаде свёртывания',
+      text:'Варфарин ингибирует витамин-К-эпоксидредуктазу (VKORC1) → ↓синтез факторов II, VII, IX, X. Гепарин усиливает антитромбин III. НОАК — прямые ингибиторы: ривароксабан/апиксабан (Xa), дабигатран (IIa). Аспирин необратимо ацетилирует ЦОГ-1 тромбоцитов.',
+      formula:'Варфарин ⊣ VKORC1 | Гепарин + ATIII ⊣ Xa/IIa | Аспирин ⊣ ЦОГ-1',
+      svg: svgEnzymeBlock('Каскад свёртывания','Фактор Xa','Тромбин','Ривароксабан')
+    },
+    {
+      level:'Клеточный уровень', color:'#1d9e75',
+      title:'Снижение продукции тромбина и ТхА₂',
+      text:'↓Xa → ↓конверсия протромбина в тромбин → ↓превращение фибриногена в фибрин. Аспирин: ↓ТхА₂ в тромбоцитах → ↓агрегация (эффект сохраняется 7–10 дней — время жизни тромбоцита).',
+      formula:'↓Тромбин → ↓фибрин | ↓ТхА₂ → ↓агрегация',
+      svg: svgCellCascade('Xa↓','Тромбин↓','Фибрин↓')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Профилактика образования тромбов',
+      text:'В венозном русле (ТГВ, ТЭЛА) доминирует красный тромб (фибрин + эритроциты) → антикоагулянты эффективнее. В артериях (ИМ, ИИ) — белый тромб (тромбоциты) → антиагреганты основа терапии.',
+      formula:'Венозный тромб: фибрин >> тромбоциты | Артериальный: наоборот',
+      svg: svgOrganBeforeAfter('Тромб в просвете','Просвет свободен','Окклюзия','Проходим')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Профилактика тромбоэмболий',
+      text:'Варфарин/НОАК при ФП: снижение риска инсульта на 64% (метанализ). Аспирин в низких дозах: ↓повторных ИМ на 22%. НОАК в сравнении с варфарином: меньше ВЧК (RE-LY, ROCKET-AF).',
+      formula:'ФП + НОАК → ↓инсульт −64% | Вторич. профил. ИМ + АСК → −22%',
+      svg: svgSystemic('Антикоагулянт',['↓Тромбин','↓Фибрин','↓Агрегация'],[['Инсульт при ФП','−64%'],['Повторный ИМ','−22%'],['Кровотечения','основное ПЭ']])
+    }
+  ],
+  patho: {
+    before:{label:'ФП без профилактики',note:'Тромб в ушке ЛП',color:'#d85a30',
+      svg:`<ellipse cx="60" cy="55" rx="38" ry="30" fill="rgba(216,90,48,0.05)" stroke="#d85a30" stroke-width="1.5"/><ellipse cx="60" cy="55" rx="10" ry="8" fill="#d85a30" opacity="0.6"/><text x="60" y="90" text-anchor="middle" font-size="9" fill="#d85a30">тромб</text>`},
+    after:{label:'На НОАК',note:'Ушко ЛП свободно от тромбов',color:'#1d9e75',
+      svg:`<ellipse cx="60" cy="55" rx="38" ry="30" fill="rgba(29,158,117,0.05)" stroke="#1d9e75" stroke-width="1.5"/><text x="60" y="58" text-anchor="middle" font-size="9" fill="#1d9e75">чисто</text>`},
+    caption:'Около 90% тромбов при неклапанной ФП образуются в ушке левого предсердия.'
+  },
+  drugs: {
+    cols:['МНН','Группа','Мишень','T½, ч','Антидот'],
+    rows:[
+      ['Варфарин','АВК','VKORC1','20–60','Вит. К, СЗП'],
+      ['Гепарин','НМГ/НФГ','ATIII→Xa/IIa','1–2','Протамина сульфат'],
+      ['Эноксапарин','НМГ','ATIII→Xa','4–7','Протамина сульфат (частично)'],
+      ['Ривароксабан','НОАК','Xa','7–11','Андексанет альфа'],
+      ['Апиксабан','НОАК','Xa','12','Андексанет альфа'],
+      ['Дабигатран','НОАК','IIa (тромбин)','12–17','Идаруцизумаб'],
+      ['Аспирин','Антиагрегант','ЦОГ-1','15 мин (эффект 7–10 д)','—'],
+      ['Клопидогрел','Антиагрегант','P2Y12','6 (актив. мет.)','Переливание тромбоцитов']
+    ]
+  }
+},
+
+statins: {
+  title: 'Статины',
+  sub: 'Ингибиторы ГМГ-КоА-редуктазы',
+  system: 'Сердечно-сосудистая система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#3b8bd4',
+      title:'Ингибиция ГМГ-КоА-редуктазы',
+      text:'Статины — структурные аналоги ГМГ-КоА. Связываются с активным центром ГМГ-КоА-редуктазы (HMGCR) в гепатоцитах, конкурируя с естественным субстратом. Константа сродства выше, чем у субстрата.',
+      formula:'Статин + HMGCR → блокада синтеза мевалоната',
+      svg: svgEnzymeBlock('ГМГ-КоА-редуктаза','ГМГ-КоА','Мевалонат','Аторвастатин')
+    },
+    {
+      level:'Клеточный уровень', color:'#1d9e75',
+      title:'Up-regulation ЛПНП-рецепторов',
+      text:'↓синтез холестерина в гепатоците → активация SREBP-2 → ↑экспрессия ЛПНП-рецепторов на мембране → усиленный захват ЛПНП из крови. Плейотропные эффекты: ↑NO, ↓воспаление.',
+      formula:'↓Хс в гепатоците → SREBP-2↑ → ↑ЛПНП-R → ↓ЛПНП плазмы',
+      svg: svgCellCascade('Хс-синтез↓','SREBP-2↑','ЛПНП-R↑')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Стабилизация атеросклеротической бляшки',
+      text:'Статины не только снижают ЛПНП, но и стабилизируют бляшку: ↓воспаление в эндотелии, ↑толщина фиброзной покрышки, ↓содержание липидного ядра. Снижение риска разрыва бляшки и атеротромбоза.',
+      formula:'↓ЛПНП 40–55% + ↑стабильность покрышки → ↓разрыв бляшки',
+      svg: svgOrganBeforeAfter('Нестабильная бляшка','Стабильная','↑ липидное ядро','↑ покрышка')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Снижение сердечно-сосудистых событий',
+      text:'Метаанализ CTT Collaboration: на каждое ↓ЛПНП на 1 ммоль/л — ↓риск основных ССС-событий на 22%. В первичной (JUPITER) и вторичной (HPS, 4S) профилактике.',
+      formula:'Снижение ЛПНП на 1 ммоль/л → ↓ССС-события на 22%',
+      svg: svgSystemic('Статин',['↓ЛПНП 40–55%','↑ЛПНП-R','Плейотропия'],[['↓ИМ','−26%'],['↓Инсульт','−15%'],['↓ССС-смерть','−19%']])
+    }
+  ],
+  patho: {
+    before:{label:'Нестабильная бляшка',note:'Тонкая покрышка, большое ядро',color:'#d85a30',
+      svg:`<ellipse cx="60" cy="60" rx="45" ry="18" fill="none" stroke="#888" stroke-width="1.5"/><ellipse cx="60" cy="55" rx="30" ry="10" fill="rgba(216,90,48,0.3)" stroke="#d85a30" stroke-width="1.5"/><path d="M30 50 Q60 42 90 50" fill="none" stroke="#d85a30" stroke-width="1" stroke-dasharray="2 2"/>`},
+    after:{label:'На статине',note:'Утолщение покрышки, стабилизация',color:'#1d9e75',
+      svg:`<ellipse cx="60" cy="60" rx="45" ry="18" fill="none" stroke="#888" stroke-width="1.5"/><ellipse cx="60" cy="55" rx="25" ry="7" fill="rgba(29,158,117,0.2)" stroke="#1d9e75" stroke-width="1.5"/><path d="M30 48 Q60 40 90 48" fill="none" stroke="#1d9e75" stroke-width="2"/>`},
+    caption:'Статины уменьшают липидное ядро и увеличивают фиброзную покрышку — ключевой механизм снижения риска ИМ.'
+  },
+  drugs: {
+    cols:['МНН','Интенсивность','Снижение ЛПНП','T½, ч','Метаболизм'],
+    rows:[
+      ['Розувастатин 20–40 мг','Высокая','≥ 50%','19','CYP2C9 (минорно)'],
+      ['Аторвастатин 40–80 мг','Высокая','≥ 50%','14','CYP3A4'],
+      ['Аторвастатин 10–20 мг','Умеренная','30–50%','14','CYP3A4'],
+      ['Розувастатин 5–10 мг','Умеренная','30–50%','19','CYP2C9'],
+      ['Симвастатин 20–40 мг','Умеренная','30–50%','2–3','CYP3A4'],
+      ['Правастатин 40 мг','Низкая','< 30%','1–2','Неферментный']
+    ]
+  }
+},
+
+/* ────────────────────────────────────────────
+   CNS
+──────────────────────────────────────────── */
+
+ssri: {
+  title: 'Антидепрессанты (СИОЗС)',
+  sub: 'Селективные ингибиторы обратного захвата серотонина',
+  system: 'ЦНС',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#7f77dd',
+      title:'Блокада SERT-транспортёра',
+      text:'СИОЗС (флуоксетин, сертралин) связываются с серотониновым транспортёром (SERT) на пресинаптической мембране, предотвращая обратный захват серотонина (5-HT) в нейрон. Концентрация 5-HT в синаптической щели растёт.',
+      formula:'СИОЗС + SERT → ↑5-HT в синаптической щели',
+      svg: svgEnzymeBlock('SERT','5-HT','Обратный захват ⊣','Флуоксетин')
+    },
+    {
+      level:'Клеточный уровень', color:'#1d9e75',
+      title:'Десенсибилизация 5-HT₁А-ауторецепторов',
+      text:'Первые 2 недели: ↑5-HT → активация 5-HT₁А ауторецепторов на соме → обратное торможение синтеза и высвобождения 5-HT. Через 2–4 нед ауторецепторы десенсибилизируются → прирост синаптического 5-HT.',
+      formula:'2–4 нед: десенсибилизация 5-HT₁A → ↑нейронная передача',
+      svg: svgCellCascade('5-HT↑↑','5-HT₁A↓↓','↑Сигнал')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Нейропластичность и нейрогенез',
+      text:'Хронический приём СИОЗС → активация BDNF в гиппокампе → восстановление синаптической пластичности и нейрогенез в зубчатой извилине. Это объясняет латентный период действия (3–6 нед).',
+      formula:'↑BDNF → ↑нейрогенез (гиппокамп) → антидепрессивный эффект',
+      svg: svgOrganBeforeAfter('Атрофия гиппокампа','Восстановление','Объём ↓','Объём N')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Антидепрессивный и анксиолитический эффект',
+      text:'Улучшение симптомов депрессии через 3–6 недель. Эффективность при тревожных расстройствах (ОКР, ПТСР, панические атаки). NNT для достижения ремиссии при БДР ≈ 7–9.',
+      formula:'↑5-HT → ↓депрессия + ↓тревога, NNT ≈ 7–9 (БДР)',
+      svg: svgSystemic('СИОЗС',['↑5-HT','Нейрогенез','Пластичность'],[['Ремиссия БДР','50–60%'],['Панич. атаки','−50%'],['Суицид (молодёжь)','осторожно!']])
+    }
+  ],
+  patho: {
+    before:{label:'Депрессия',note:'Снижение объёма гиппокампа',color:'#d85a30',
+      svg:`<path d="M30 60 Q40 40 60 45 Q80 50 85 70" fill="none" stroke="#d85a30" stroke-width="2"/><path d="M30 60 Q40 55 60 55 Q80 55 85 70" fill="rgba(216,90,48,0.15)" stroke="#d85a30" stroke-width="1" stroke-dasharray="2 2"/>`},
+    after:{label:'На СИОЗС',note:'Восстановление нейрогенеза через 8–12 нед',color:'#1d9e75',
+      svg:`<path d="M25 55 Q40 30 60 35 Q80 40 90 65" fill="none" stroke="#1d9e75" stroke-width="2"/><path d="M25 55 Q40 45 60 45 Q80 45 90 65" fill="rgba(29,158,117,0.1)" stroke="#1d9e75" stroke-width="1"/>`},
+    caption:'МРТ-исследования подтверждают увеличение объёма гиппокампа на 4–8% после 6 месяцев эффективной терапии СИОЗС.'
+  },
+  drugs: {
+    cols:['МНН','Подкласс','T½, ч','Особенности','Показания'],
+    rows:[
+      ['Флуоксетин','СИОЗС','1–3 дня (норфлуокс. 7–15 дней)','Активирующий','БДР, булимия, ОКР'],
+      ['Сертралин','СИОЗС','26','Седация умеренная','БДР, ПТСР, ОКР'],
+      ['Пароксетин','СИОЗС','21','Синдром отмены выражен','БДР, панич., ОКР'],
+      ['Эсциталопрам','СИОЗС','27–32','Мин. лекарств. взаим.','БДР, ГТР'],
+      ['Циталопрам','СИОЗС','35','Удлинение QT','БДР'],
+      ['Венлафаксин','СИОЗСН','5 (XR 9–11)','Также NE-реаптейк','БДР, ГТР'],
+      ['Дулоксетин','СИОЗСН','12','Нейропат. боль','БДР, болевой синдром'],
+      ['Бупропион','ИОЗН/Д','21','Не влияет на вес/либидо','БДР, отказ от курения']
+    ]
+  }
+},
+
+antipsych: {
+  title: 'Антипсихотики',
+  sub: 'Блокада D₂-рецепторов и серотониновых рецепторов',
+  system: 'ЦНС',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#7f77dd',
+      title:'Блокада D₂-дофаминовых рецепторов',
+      text:'Типичные (галоперидол) — высокоаффинные D₂-антагонисты. Атипичные (рисперидон, оланзапин) — комбинированные блокаторы D₂ + 5-HT₂А, с более низкой аффинностью к D₂ и быстрой диссоциацией.',
+      formula:'Типичные: D₂ >> 5-HT | Атипичные: D₂ + 5-HT₂А',
+      svg: svgReceptorBlock('D₂-рецептор','Галоперидол','ДА','#7f77dd')
+    },
+    {
+      level:'Клеточный уровень', color:'#1d9e75',
+      title:'Ингибиция мезолимбической передачи',
+      text:'↓D₂-стимуляция в мезолимбическом пути (прилежащее ядро) → ↓«позитивные» симптомы (галлюцинации, бред). Блокада 5-HT₂А растормаживает ДА в мезокортикальном и нигростриарном путях, улучшая негативные симптомы и снижая ЭПС.',
+      formula:'Мезолимб: ↓ДА → ↓позит.симпт. | Мезокорт: ↑ДА (через 5-HT₂А)',
+      svg: svgCellCascade('D₂↓','Мезолимб.путь','↓Галлюцинации')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Сбалансированное воздействие на 4 ДА-пути',
+      text:'Мезолимб — терапия. Мезокорт — негативные симптомы. Нигростриар — ЭПС (паркинсонизм). Тубероинфундибулярный — гиперпролактинемия. Атипичные минимизируют побочные эффекты за счёт селективности.',
+      formula:'4 пути: терапия / негативные / ЭПС / пролактин',
+      svg: svgOrganBeforeAfter('Гипер-ДА мезолимб.','Нормализация','↑ позитивные','↓ позитивные')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Лечение шизофрении и биполярных расстройств',
+      text:'Редукция психоза на 30–40% в первые 6 недель (PANSS). Клозапин — единственный эффективный при резистентной шизофрении (агранулоцитоз у 0,8%). Атипичные — препараты первой линии.',
+      formula:'Редукция PANSS −30–40% | Клозапин — «золотой стандарт» при резистент.',
+      svg: svgSystemic('Антипсихотик',['↓D₂','↓5-HT₂А','Стабилизация'],[['Позит. симпт.','−50%'],['Рецидивы','−60%'],['ЭПС (атипич.)','↓ vs типич.']])
+    }
+  ],
+  patho: {
+    before:{label:'Острый психоз',note:'Гиперактивация мезолимб. пути',color:'#d85a30',
+      svg:`<circle cx="60" cy="55" r="35" fill="none" stroke="#d85a30" stroke-width="2"/><circle cx="45" cy="48" r="3" fill="#d85a30"/><circle cx="60" cy="52" r="3" fill="#d85a30"/><circle cx="75" cy="48" r="3" fill="#d85a30"/><circle cx="50" cy="65" r="3" fill="#d85a30"/><circle cx="70" cy="65" r="3" fill="#d85a30"/><text x="60" y="90" text-anchor="middle" font-size="8" fill="#d85a30">ДА↑↑</text>`},
+    after:{label:'На антипсихотике',note:'Нормализация активности',color:'#1d9e75',
+      svg:`<circle cx="60" cy="55" r="35" fill="none" stroke="#1d9e75" stroke-width="2"/><circle cx="50" cy="55" r="2" fill="#1d9e75"/><circle cx="70" cy="55" r="2" fill="#1d9e75"/><text x="60" y="90" text-anchor="middle" font-size="8" fill="#1d9e75">ДА N</text>`},
+    caption:'Гиперактивация дофаминовой передачи в мезолимбическом пути — ключевое звено патогенеза позитивной симптоматики шизофрении.'
+  },
+  drugs: {
+    cols:['МНН','Поколение','Основная мишень','T½, ч','Особенности'],
+    rows:[
+      ['Галоперидол','Типичный','D₂','12–36','Сильные ЭПС, дешёвый'],
+      ['Хлорпромазин','Типичный','D₂, H₁','16–30','Седативный, гипотензия'],
+      ['Рисперидон','Атипичный','D₂, 5-HT₂А','20 (с мет.)','Гиперпролактинемия'],
+      ['Оланзапин','Атипичный','D₂, 5-HT₂А, мусс.','21–54','Метаб. синдром!'],
+      ['Кветиапин','Атипичный','D₂, 5-HT₂А, H₁','6 (XR 7)','Седация, БАР'],
+      ['Арипипразол','Атипичный','Частичный D₂-агонист','75','Мин. ЭПС, мин. метаб.'],
+      ['Клозапин','Атипичный','D₄, 5-HT₂А','12','Резистентная шизофр., агранулоцитоз!'],
+      ['Палиперидон','Атипичный','D₂, 5-HT₂А','23','Активный мет. рисперидона'],
+      ['Зипразидон','Атипичный','D₂, 5-HT₂А','7','Удлинение QT'],
+      ['Луразидон','Атипичный','D₂, 5-HT₂А, 5-HT₇','18','Мин. метаб. побочные']
+    ]
+  }
+},
+
+opioid: {
+  title: 'Опиоидные анальгетики',
+  sub: 'Агонисты μ, κ, δ-опиоидных рецепторов',
+  system: 'ЦНС',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#7f77dd',
+      title:'Активация μ-опиоидных рецепторов',
+      text:'Морфин, фентанил — полные агонисты μ-рецепторов (MOR). Связываются с рецептором, сопряжённым с Gi/o-белком. Эффект: ингибиция аденилатциклазы, активация K⁺-каналов, закрытие Ca²⁺-каналов.',
+      formula:'Опиоид + MOR → Gi/o → ↓цАМФ, ↑K⁺-ток, ↓Ca²⁺-ток',
+      svg: svgReceptorBlock('μ-рецептор','Морфин','Эндорфин','#7f77dd')
+    },
+    {
+      level:'Клеточный уровень', color:'#1d9e75',
+      title:'Пресинаптическое + постсинаптическое торможение',
+      text:'Пре: блокада Ca²⁺-каналов → ↓высвобождение нейротрансмиттеров (глутамат, SP, CGRP) в ноцицептивных путях. Пост: ↑K⁺-ток → гиперполяризация нейронов → ↓возбудимость.',
+      formula:'Пре: ↓Ca²⁺ → ↓глутамат | Пост: ↑K⁺ → гиперполяризация',
+      svg: svgCellCascade('Ca²⁺↓','Глутамат↓','K⁺↑')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Блокада восходящих болевых путей',
+      text:'Основные зоны действия: задние рога спинного мозга (пресинапт. блок nociceptors), периакведуктальное серое вещество, ростровентромедулярный отдел (нисходящее торможение), лимбическая система (↓эмоциональный компонент боли).',
+      formula:'Блокада на 3 уровнях: спинной мозг / ствол / лимб. система',
+      svg: svgOrganBeforeAfter('Боль ↑↑','Боль ↓','ВАШ 8–10','ВАШ 2–3')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Аналгезия + риск толерантности и зависимости',
+      text:'Мощная аналгезия (VAS −50% и более). Через 2–4 нед развивается толерантность к анальгезии и эйфории, но не к запору и миозу. Физическая и психическая зависимость. Угнетение дыхания — дозозависимо.',
+      formula:'Аналгезия + эйфория → толерантность (2–4 нед) → зависимость',
+      svg: svgSystemic('Опиоид',['Аналгезия','↓Тревога','Эйфория'],[['Онкобольные','золотой стандарт'],['Хроническая боль','осторожно: зависимость'],['Передозировка','угнетение дыхания!']])
+    }
+  ],
+  patho: {
+    before:{label:'Острый болевой синдром',note:'Гиперактивация ноцицепт. путей',color:'#d85a30',
+      svg:`<path d="M30 75 L90 75" stroke="#d85a30" stroke-width="2"/><path d="M40 75 L40 35" stroke="#d85a30" stroke-width="2"/><path d="M60 75 L60 35" stroke="#d85a30" stroke-width="2"/><path d="M80 75 L80 35" stroke="#d85a30" stroke-width="2"/><text x="60" y="95" text-anchor="middle" font-size="9" fill="#d85a30">VAS 9/10</text>`},
+    after:{label:'На морфине',note:'Эффективная аналгезия',color:'#1d9e75',
+      svg:`<path d="M30 75 L90 75" stroke="#1d9e75" stroke-width="1"/><path d="M40 75 L40 70" stroke="#1d9e75" stroke-width="1"/><path d="M60 75 L60 65" stroke="#1d9e75" stroke-width="1"/><path d="M80 75 L80 70" stroke="#1d9e75" stroke-width="1"/><text x="60" y="95" text-anchor="middle" font-size="9" fill="#1d9e75">VAS 2/10</text>`},
+    caption:'Опиоиды — единственный класс анальгетиков, эффективный при боли ≥ 7 баллов по ВАШ (ВОЗ-лестница, ступень 3).'
+  },
+  drugs: {
+    cols:['МНН','Активность','Потенция vs морфин','T½, ч','Применение'],
+    rows:[
+      ['Морфин','Полный μ-агонист','1×','2–4','Онкобольные, после операций'],
+      ['Фентанил','Полный μ-агонист','80–100×','3–4 (ТТС 72ч)','Анестезия, хр. боль'],
+      ['Оксикодон','Полный μ-агонист','1,5×','3–4 (SR 12ч)','Умеренная/сильная боль'],
+      ['Трамадол','Слабый μ + SNRI','0,1×','6','Умеренная боль'],
+      ['Бупренорфин','Частичный μ-агонист','30×','20–70','Хр. боль, замест. терапия'],
+      ['Налоксон','Чистый антагонист','—','1–1,5','Передозировка опиоидами']
+    ]
+  }
+},
+
+/* ────────────────────────────────────────────
+   ENDO
+──────────────────────────────────────────── */
+
+insulin: {
+  title: 'Инсулины и аналоги',
+  sub: 'Активация инсулиновых рецепторов (тирозинкиназа)',
+  system: 'Эндокринная система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#1d9e75',
+      title:'Активация инсулинового рецептора',
+      text:'Инсулин связывается с α-субъединицей рецептора (тетрамер α₂β₂). Конформационные изменения активируют тирозинкиназу β-субъединицы → аутофосфорилирование рецептора → фосфорилирование IRS-1/2.',
+      formula:'Инсулин + IR → ТК → фосфо-IRS-1 → PI3K/Akt + MAPK',
+      svg: svgReceptorBlock('Инсулиновый R','Инсулин','Глюкоза','#1d9e75')
+    },
+    {
+      level:'Клеточный уровень', color:'#3b8bd4',
+      title:'Транслокация GLUT-4 к мембране',
+      text:'Akt-путь → фосфорилирование AS160 → снятие блока на транспорте везикул с GLUT-4 → встраивание в плазматическую мембрану мышечных и жировых клеток → ↑захват глюкозы в 20–30 раз.',
+      formula:'PI3K → Akt → AS160 → GLUT-4 на мембрану → ↑захват глюкозы',
+      svg: svgCellCascade('Akt↑','GLUT-4↑','Глюкоза в клетку')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Анаболический эффект на 3 ткани',
+      text:'Печень: ↑гликоген, ↓глюконеогенез. Мышцы: ↑захват глюкозы, ↑синтез белка. Жировая ткань: ↑липогенез, ↓липолиз. Интегральный эффект — ↓гликемия на 2–5 ммоль/л.',
+      formula:'Печень: ↑гликоген | Мышцы: ↑белок | Жир: ↑липогенез',
+      svg: svgOrganBeforeAfter('Гипергликемия','Нормогликемия','16 ммоль/л','6 ммоль/л')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Контроль гликемии и профилактика осложнений',
+      text:'Исследование DCCT: интенсивная инсулинотерапия при СД1 снижает риск ретинопатии на 76%, нефропатии на 50%. UKPDS: при СД2 аналогичные эффекты.',
+      formula:'HbA1c −1% → ↓микрососуд. осложнения на 35%',
+      svg: svgSystemic('Инсулин',['↓Глюкоза','↑Гликоген','↑Липогенез'],[['Ретинопатия','−76%'],['Нефропатия','−50%'],['Гипогликемия','основной ПЭ']])
+    }
+  ],
+  patho: {
+    before:{label:'СД без терапии',note:'Гипергликемия, глюкозурия',color:'#d85a30',
+      svg:`<circle cx="40" cy="40" r="4" fill="#d85a30"/><circle cx="60" cy="45" r="4" fill="#d85a30"/><circle cx="80" cy="40" r="4" fill="#d85a30"/><circle cx="50" cy="60" r="4" fill="#d85a30"/><circle cx="75" cy="60" r="4" fill="#d85a30"/><circle cx="40" cy="75" r="4" fill="#d85a30"/><circle cx="60" cy="80" r="4" fill="#d85a30"/><circle cx="80" cy="75" r="4" fill="#d85a30"/><text x="60" y="100" text-anchor="middle" font-size="8" fill="#d85a30">HbA1c 12%</text>`},
+    after:{label:'На инсулине',note:'Нормогликемия',color:'#1d9e75',
+      svg:`<circle cx="45" cy="50" r="3" fill="#1d9e75"/><circle cx="75" cy="50" r="3" fill="#1d9e75"/><circle cx="60" cy="70" r="3" fill="#1d9e75"/><text x="60" y="100" text-anchor="middle" font-size="8" fill="#1d9e75">HbA1c 6,5%</text>`},
+    caption:'Достижение HbA1c < 7% снижает риск микрососудистых осложнений СД на 35% на каждый 1%.'
+  },
+  drugs: {
+    cols:['Название','Начало','Пик','Длит.','Применение'],
+    rows:[
+      ['Лизпро/Аспарт','5–15 мин','1 ч','3–5 ч','Болюс на еду'],
+      ['Глулизин','5–15 мин','1 ч','3–5 ч','Болюс на еду'],
+      ['Регуляр','30 мин','2–4 ч','6–8 ч','Традиц. болюс'],
+      ['НПХ','1–2 ч','4–8 ч','12–18 ч','Базал, 2 инъекции'],
+      ['Гларгин','1–2 ч','нет','20–24 ч','Базал, 1 инъекция'],
+      ['Детемир','1–2 ч','6–8 ч','16–20 ч','Базал'],
+      ['Деглудек','30–90 мин','нет','≥ 42 ч','Базал (самый длинный)']
+    ]
+  }
+},
+
+metf: {
+  title: 'Пероральные гипогликемические',
+  sub: 'Метформин, глиптины, глифлозины, СМ',
+  system: 'Эндокринная система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#1d9e75',
+      title:'Разные мишени — одна цель',
+      text:'Метформин активирует AMPK в гепатоцитах. СМ закрывают KATP-каналы β-клеток. Глиптины ингибируют ДПП-4, продлевая действие ГПП-1. Глифлозины блокируют SGLT2 в проксимальном канальце почки.',
+      formula:'Метформин → AMPK | СМ → KATP | Глиптин → ДПП-4 | Глифлозин → SGLT2',
+      svg: svgEnzymeBlock('4 механизма','Глюкоза↑','Глюкоза↓','ПГП')
+    },
+    {
+      level:'Клеточный уровень', color:'#3b8bd4',
+      title:'Разные пути снижения гликемии',
+      text:'Метформин: ↓глюконеогенез в печени, ↑чувствительность к инсулину. СМ: ↑секреция инсулина (инсулин-зависимые!). Глиптины: ↑ГПП-1 → глюкозозависимая секреция. Глифлозины: глюкозурия.',
+      formula:'↓глюконеогенез / ↑инсулин / ↑ГПП-1 / ↑глюкозурия',
+      svg: svgCellCascade('AMPK↑','↓Глюконеогенез','↓Глюкоза')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Печень, поджелудочная, почка, кишечник',
+      text:'Метформин работает в печени (↓ глюконеогенез на 30%). СМ — β-клетки поджелудочной. Глифлозины — почки (глюкозурия 60–80 г/сут). Глиптины — системный эффект через инкретины.',
+      formula:'Метф: печень | СМ: β-клетки | Глифлозин: почки | Глиптин: инкретины',
+      svg: svgOrganBeforeAfter('4 тканевых мишени','Интегральный эффект','HbA1c 9%','HbA1c 7%')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Снижение HbA1c + ССС-эффекты',
+      text:'Метформин — препарат 1-й линии (UKPDS: ↓ИМ −39% при СД2). Глифлозины — ↓ХСН-госпитализаций на 30% (EMPA-REG, DAPA-HF). ГПП-1 аналоги — ↓ССС-события (LEADER).',
+      formula:'Метф: ↓ИМ −39% | Глифлоз: ↓ХСН −30% | ГПП-1: ↓ССС',
+      svg: svgSystemic('ПГП',['↓Глюкоза','↓HbA1c','ССС-эффект'],[['ИМ (метф.)','−39%'],['ХСН-госпит (глифлоз.)','−30%'],['ССС-смерть (ГПП-1)','−15%']])
+    }
+  ],
+  patho: {
+    before:{label:'СД2, декомпенсация',note:'Инсулинорезистентность, глюкотоксичность',color:'#d85a30',
+      svg:`<rect x="25" y="35" width="70" height="50" rx="6" fill="rgba(216,90,48,0.1)" stroke="#d85a30" stroke-width="2"/><text x="60" y="55" text-anchor="middle" font-size="9" fill="#d85a30">глюкоза↑↑</text><text x="60" y="68" text-anchor="middle" font-size="9" fill="#d85a30">инсулин↑</text><text x="60" y="81" text-anchor="middle" font-size="8" fill="#d85a30">резистентность</text>`},
+    after:{label:'На метформине',note:'Улучшение инсулиночувствительности',color:'#1d9e75',
+      svg:`<rect x="25" y="35" width="70" height="50" rx="6" fill="rgba(29,158,117,0.1)" stroke="#1d9e75" stroke-width="1.5"/><text x="60" y="58" text-anchor="middle" font-size="9" fill="#1d9e75">глюкоза N</text><text x="60" y="73" text-anchor="middle" font-size="8" fill="#1d9e75">чувств.↑</text>`},
+    caption:'Метформин снижает HbA1c на 1–2%, не вызывая гипогликемии и способствуя небольшому снижению веса.'
+  },
+  drugs: {
+    cols:['МНН','Класс','Мишень','HbA1c ↓','Особенности'],
+    rows:[
+      ['Метформин','Бигуанид','AMPK','1–2%','1-я линия СД2, без гипогликемии'],
+      ['Глибенкламид','СМ','KATP β-кл.','1–2%','Гипогликемия, вес↑'],
+      ['Гликлазид','СМ','KATP β-кл.','1–2%','Меньше гипогликемий'],
+      ['Ситаглиптин','ДПП-4и','ДПП-4','0,5–1%','Нейтральный вес'],
+      ['Эмпаглифлозин','Глифлозин','SGLT2','0,5–1%','↓ХСН, вес↓, АД↓'],
+      ['Дапаглифлозин','Глифлозин','SGLT2','0,5–1%','Одобрен при ХСН'],
+      ['Лираглутид','ГПП-1','ГПП-1 R','1–1,5%','Вес↓, ↓ССС'],
+      ['Семаглутид','ГПП-1','ГПП-1 R','1,5%','Вес↓↓, табл/п/к'],
+      ['Пиоглитазон','ТЗД','PPARγ','1%','Вес↑, отёки, ХСН!'],
+      ['Акарбоза','α-глюкозид.','α-глюкозидаза','0,5%','Метеоризм']
+    ]
+  }
+},
+
+gcs: {
+  title: 'Глюкокортикостероиды',
+  sub: 'Активация ядерных рецепторов, генная регуляция',
+  system: 'Эндокринная система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#1d9e75',
+      title:'Связывание с GR-рецептором',
+      text:'Преднизолон, дексаметазон — липофильные, диффундируют в клетку. Связывают цитоплазматический глюкокортикоидный рецептор (GR). Комплекс транслоцируется в ядро, связывается с GRE-элементами ДНК.',
+      formula:'ГКС + GR (цитоплазма) → ядро → связывание GRE',
+      svg: svgReceptorBlock('GR-рецептор','Преднизолон','Кортизол','#1d9e75')
+    },
+    {
+      level:'Клеточный уровень', color:'#3b8bd4',
+      title:'Трансактивация + трансрепрессия',
+      text:'Трансактивация: ↑экспрессия противовоспалительных генов (липокортин-1, IκB). Трансрепрессия: ↓экспрессия провоспалительных (NF-κB, AP-1 → ↓ЦОГ-2, ФЛА₂, цитокины ИЛ-1, -6, ФНО-α).',
+      formula:'↑Липокортин-1 + ↓NF-κB → ↓ФЛА₂ → ↓простагландины/лейкотриены',
+      svg: svgCellCascade('GR-ДНК','↓NF-κB','↓Цитокины')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Противовоспалительное и иммуносупрессивное',
+      text:'↓миграция нейтрофилов и макрофагов в очаг, ↓эозинофилия. Апоптоз лимфоцитов. ↓проницаемость капилляров. Подавление Т-клеточного иммунитета. В высоких дозах — супрессия гуморального иммунитета.',
+      formula:'↓Воспаление + ↓иммунитет → мощный противовосп. эффект',
+      svg: svgOrganBeforeAfter('Воспаление','Регресс','Отёк, эозинофилы','Ремиссия')
+    },
+    {
+      level:'Системный уровень', color:'#d85a30',
+      title:'Терапия + синдром Кушинга',
+      text:'Лечение аутоиммунных (СКВ, РА), аллергических (астма, анафилаксия), неотложных (отёк мозга, шок). Длительный приём: ятрогенный синдром Кушинга, надпочечниковая недостаточность, остеопороз, СД.',
+      formula:'Эффективно при >200 заболеваниях | Длит. приём: синдром Кушинга',
+      svg: svgSystemic('ГКС',['↓Воспаление','↓Иммунитет','↓Цитокины'],[['Астма, обостр.','1-я линия'],['Шок, анафилакс.','неотложно'],['Длит. приём','Кушинг, остеопороз']])
+    }
+  ],
+  patho: {
+    before:{label:'Аутоиммунный процесс',note:'Массивная инфильтрация лимфоцитами',color:'#d85a30',
+      svg:`<ellipse cx="60" cy="55" rx="40" ry="30" fill="rgba(216,90,48,0.05)" stroke="#d85a30" stroke-width="1.5"/><circle cx="40" cy="45" r="3" fill="#d85a30"/><circle cx="55" cy="40" r="3" fill="#d85a30"/><circle cx="70" cy="45" r="3" fill="#d85a30"/><circle cx="45" cy="60" r="3" fill="#d85a30"/><circle cx="60" cy="65" r="3" fill="#d85a30"/><circle cx="75" cy="60" r="3" fill="#d85a30"/><circle cx="50" cy="75" r="3" fill="#d85a30"/><circle cx="70" cy="75" r="3" fill="#d85a30"/>`},
+    after:{label:'На ГКС',note:'Разрешение инфильтрации',color:'#1d9e75',
+      svg:`<ellipse cx="60" cy="55" rx="40" ry="30" fill="rgba(29,158,117,0.05)" stroke="#1d9e75" stroke-width="1.5"/><circle cx="55" cy="55" r="2" fill="#1d9e75"/><circle cx="70" cy="60" r="2" fill="#1d9e75"/>`},
+    caption:'ГКС вызывают апоптоз Т- и В-лимфоцитов, эозинофилов — отсюда их эффективность при большинстве аутоиммунных заболеваний.'
+  },
+  drugs: {
+    cols:['МНН','Экв. дозы','ГКС-акт.','МК-акт.','T½, ч'],
+    rows:[
+      ['Гидрокортизон','20 мг','1','1','1,5 (биол. 8–12)'],
+      ['Преднизолон','5 мг','4','0,8','2–4 (биол. 12–36)'],
+      ['Метилпреднизолон','4 мг','5','0,5','2–4 (биол. 12–36)'],
+      ['Дексаметазон','0,75 мг','30','0','3–5 (биол. 36–54)'],
+      ['Бетаметазон','0,6 мг','30','0','5 (биол. 36–54)']
+    ]
+  }
+},
+
+/* ────────────────────────────────────────────
+   RESPIRATORY
+──────────────────────────────────────────── */
+
+beta2: {
+  title: 'β₂-агонисты',
+  sub: 'Активация β₂-рецепторов → бронходилатация',
+  system: 'Дыхательная система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#ef9f27',
+      title:'Активация β₂-адренорецептора',
+      text:'Сальбутамол, формотерол связываются с β₂-рецепторами гладкомышечных клеток бронхов. Рецептор сопряжён с Gs-белком. Активация аденилатциклазы → ↑цАМФ → активация ПКА.',
+      formula:'β₂-агонист + β₂R → Gs → АЦ → ↑цАМФ → ПКА',
+      svg: svgReceptorBlock('β₂-рецептор','Сальбутамол','АДР','#ef9f27')
+    },
+    {
+      level:'Клеточный уровень', color:'#3b8bd4',
+      title:'Снижение [Ca²⁺]i и расслабление',
+      text:'ПКА фосфорилирует MLCK (ингибиция) и фосфоламбан (↑секвестрация Ca²⁺ в СПР) → ↓[Ca²⁺]i → расслабление гладкой мышцы бронха. Дополнительно ↑K⁺-токи через большие каналы.',
+      formula:'↑цАМФ → ↓MLCK-акт. → ↓[Ca²⁺]i → релаксация',
+      svg: svgCellCascade('цАМФ↑','MLCK↓','Релаксация')
+    },
+    {
+      level:'Тканевый уровень', color:'#d85a30',
+      title:'Расширение бронхов, ↑клиренс',
+      text:'Бронходилатация (в основном в мелких бронхах). ↑мукоцилиарный клиренс. ↓проницаемость капилляров слизистой → ↓отёк. Стабилизация тучных клеток → ↓выброса гистамина.',
+      formula:'Просвет бронха ↑, отёк ↓, мукоцил. клиренс ↑',
+      svg: svgOrganBeforeAfter('Бронхоспазм','Дилатация','ОФВ₁ 40%','ОФВ₁ 70%')
+    },
+    {
+      level:'Системный уровень', color:'#7f77dd',
+      title:'Купирование и контроль астмы/ХОБЛ',
+      text:'КДБА (сальбутамол) — для купирования приступа (эффект 5 мин, держится 4–6 ч). ДДБА (формотерол, салметерол) — для контроля (12 ч). Всегда в комбинации с ИГКС при астме (SMART-стратегия).',
+      formula:'КДБА: купирование | ДДБА: контроль (только + ИГКС!)',
+      svg: svgSystemic('β₂-агонист',['↑цАМФ','Бронходилат.','↓Отёк'],[['ОФВ₁','+15–30%'],['Приступ астмы','купир. 5 мин'],['Монотерапия ДДБА','↑смертность!']])
+    }
+  ],
+  patho: {
+    before:{label:'Приступ астмы',note:'Спазм и отёк слизистой',color:'#d85a30',
+      svg:`<circle cx="60" cy="55" r="35" fill="none" stroke="#888" stroke-width="1"/><circle cx="60" cy="55" r="25" fill="rgba(216,90,48,0.2)" stroke="#d85a30" stroke-width="2"/><circle cx="60" cy="55" r="8" fill="rgba(216,90,48,0.3)" stroke="#d85a30" stroke-width="1"/><text x="60" y="58" text-anchor="middle" font-size="8" fill="#d85a30">просвет↓↓</text>`},
+    after:{label:'На сальбутамоле',note:'Бронходилатация через 5 мин',color:'#1d9e75',
+      svg:`<circle cx="60" cy="55" r="35" fill="none" stroke="#888" stroke-width="1"/><circle cx="60" cy="55" r="28" fill="rgba(29,158,117,0.05)" stroke="#1d9e75" stroke-width="1.5"/><circle cx="60" cy="55" r="22" fill="rgba(29,158,117,0.05)" stroke="#1d9e75" stroke-width="1" stroke-dasharray="3 2"/><text x="60" y="58" text-anchor="middle" font-size="8" fill="#1d9e75">просвет ↑</text>`},
+    caption:'β₂-агонисты короткого действия — препараты первого выбора для купирования приступа бронхиальной астмы.'
+  },
+  drugs: {
+    cols:['МНН','Группа','Начало','Длит-ть','Применение'],
+    rows:[
+      ['Сальбутамол','КДБА','5 мин','4–6 ч','Купирование приступа'],
+      ['Фенотерол','КДБА','5 мин','4–6 ч','Купирование'],
+      ['Формотерол','ДДБА (быстрый)','5 мин','12 ч','Контроль + купир. (SMART)'],
+      ['Салметерол','ДДБА','30 мин','12 ч','Контроль (только + ИГКС)']
+    ]
+  }
+},
+
+ics: {
+  title: 'Ингаляционные ГКС',
+  sub: 'Локальная противовоспалительная терапия',
+  system: 'Дыхательная система',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#ef9f27',
+      title:'Локальное связывание GR в эпителии',
+      text:'Будесонид, флутиказон — высоколипофильные ГКС, при ингаляции концентрируются в эпителии и подслизистом слое бронхов. Минимальная системная биодоступность (первичный метаболизм в печени >90%).',
+      formula:'ИГКС + GR (эпителий бронхов) → ядро → GRE',
+      svg: svgReceptorBlock('GR (бронхи)','Будесонид','Кортизол','#ef9f27')
+    },
+    {
+      level:'Клеточный уровень', color:'#3b8bd4',
+      title:'Подавление Th2-воспаления',
+      text:'↓транскрипции ИЛ-4, ИЛ-5, ИЛ-13 в Т-лимфоцитах → ↓эозинофилии. ↓экспрессии муцинов в бокаловидных клетках. ↑экспрессии β₂-рецепторов (синергия с β₂-агонистами).',
+      formula:'↓Th2-цитокины + ↓эозинофилы + ↑β₂R',
+      svg: svgCellCascade('GR↑','↓Th2','↓Эозинофилы')
+    },
+    {
+      level:'Тканевый уровень', color:'#d85a30',
+      title:'Разрешение эозинофильного воспаления',
+      text:'Уменьшение инфильтрации бронхов эозинофилами и тучными клетками через 1–2 нед. Регресс ремоделирования бронхов (↓субэпит. фиброз) при длительной терапии (месяцы).',
+      formula:'↓Эозинофилы в мокроте + ↓FeNO + ↓ремоделирование',
+      svg: svgOrganBeforeAfter('Эозинофильное воспаление','Ремиссия','Отёк, инфильтрация','Интактная стенка')
+    },
+    {
+      level:'Системный уровень', color:'#7f77dd',
+      title:'Контроль астмы, ↓обострений',
+      text:'ИГКС — основа базисной терапии астмы. Снижение обострений на 40–50%, ↓смертности от астмы. Кандидоз ротоглотки — типичный локальный побочный эффект (полоскать рот).',
+      formula:'Обострения −40–50%, смертность ↓, системные ПЭ минимальны',
+      svg: svgSystemic('ИГКС',['↓Th2','↓Эозинофилы','↑β₂R'],[['Обострения астмы','−40–50%'],['Смертность астмы','↓'],['Канд. полости рта','локальный ПЭ']])
+    }
+  ],
+  patho: {
+    before:{label:'Неконтролируемая астма',note:'Эозинофильная инфильтрация, ремоделирование',color:'#d85a30',
+      svg:`<rect x="25" y="35" width="70" height="50" rx="6" fill="rgba(216,90,48,0.1)" stroke="#d85a30" stroke-width="2"/><circle cx="40" cy="50" r="3" fill="#d85a30"/><circle cx="55" cy="45" r="3" fill="#d85a30"/><circle cx="70" cy="50" r="3" fill="#d85a30"/><circle cx="80" cy="65" r="3" fill="#d85a30"/><circle cx="45" cy="70" r="3" fill="#d85a30"/><circle cx="65" cy="75" r="3" fill="#d85a30"/>`},
+    after:{label:'На ИГКС',note:'Разрешение воспаления через 2–4 нед',color:'#1d9e75',
+      svg:`<rect x="25" y="35" width="70" height="50" rx="6" fill="rgba(29,158,117,0.05)" stroke="#1d9e75" stroke-width="1.5"/><circle cx="50" cy="60" r="2" fill="#1d9e75"/><circle cx="70" cy="60" r="2" fill="#1d9e75"/>`},
+    caption:'ИГКС — единственная группа, замедляющая ремоделирование бронхов при длительном применении.'
+  },
+  drugs: {
+    cols:['МНН','Потенция','Доза (нач. низк.)','T½ лок.','Примечание'],
+    rows:[
+      ['Беклометазон','Умерен.','200–500 мкг/сут','15 ч','Старейший, ХФУ или HFA'],
+      ['Будесонид','Высокая','200–400 мкг/сут','2–3 ч','Можно при беременности'],
+      ['Флутиказона пропионат','Очень высокая','100–250 мкг/сут','7 ч','1× или 2× в день'],
+      ['Флутиказона фуроат','Максимальная','100 мкг/сут','24 ч','1× в день'],
+      ['Мометазон','Высокая','200 мкг/сут','5 ч','1× в день']
+    ]
+  }
+},
+
+/* ────────────────────────────────────────────
+   ANTIBIOTICS
+──────────────────────────────────────────── */
+
+betalact: {
+  title: 'β-лактамные антибиотики',
+  sub: 'Ингибиция транспептидазы, разрушение клеточной стенки',
+  system: 'Противомикробные средства',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#d85a30',
+      title:'Связывание с PBP (пенициллинсвязывающие белки)',
+      text:'Пенициллины, цефалоспорины, карбапенемы, монобактамы имеют β-лактамное кольцо, структурно похожее на D-Ала-D-Ала — концевой дипептид пептидогликана. Связываются с PBP (транспептидазы), ингибируя сшивку.',
+      formula:'β-лактам + PBP → ацилированный неактив. комплекс',
+      svg: svgEnzymeBlock('PBP (транспептидаза)','D-Ала-D-Ала','Сшивка ⊣','Амоксициллин')
+    },
+    {
+      level:'Клеточный уровень', color:'#3b8bd4',
+      title:'Нарушение синтеза пептидогликана',
+      text:'Без сшивки пептидогликановых цепей клеточная стенка теряет прочность. Осмотическое давление внутри клетки → лизис. Активация автолизинов усиливает деструкцию. Эффект — бактерицидный.',
+      formula:'↓Сшивка + ↑автолизины + осм. давление → лизис',
+      svg: svgCellCascade('PBP⊣','↓Сшивка','Лизис')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Активность только против делящихся бактерий',
+      text:'β-лактамы эффективны только против активно синтезирующих клеточную стенку бактерий. Не действуют на микоплазмы (нет стенки), хламидии (атипичный метаболизм), микобактерии (резистентность).',
+      formula:'Активны: грам+, грам−, анаэробы | НЕ активны: микоплазмы, микобакт.',
+      svg: svgOrganBeforeAfter('Бактер. колонии','Лизис','Рост +++','Рост −')
+    },
+    {
+      level:'Системный уровень', color:'#7f77dd',
+      title:'Эмпирическая терапия инфекций',
+      text:'Самая широкая группа антибиотиков, препараты 1-го выбора при: тонзиллите (стрептококк), внебольничной пневмонии, инфекциях мочевыводящих путей, нейросифилисе, менингите. Резистентность: β-лактамазы.',
+      formula:'Широкий спектр + бактерицидность → основа терапии',
+      svg: svgSystemic('β-лактам',['PBP⊣','↓Стенка','Лизис'],[['Тонзиллит','1-я линия'],['Пневмония','1-я линия'],['MRSA','НЕ эффективны']])
+    }
+  ],
+  patho: {
+    before:{label:'Бактериальная колония',note:'Активный рост, образование биоплёнки',color:'#d85a30',
+      svg:`<circle cx="40" cy="40" r="6" fill="rgba(216,90,48,0.5)" stroke="#d85a30"/><circle cx="60" cy="45" r="6" fill="rgba(216,90,48,0.5)" stroke="#d85a30"/><circle cx="80" cy="40" r="6" fill="rgba(216,90,48,0.5)" stroke="#d85a30"/><circle cx="50" cy="60" r="6" fill="rgba(216,90,48,0.5)" stroke="#d85a30"/><circle cx="70" cy="65" r="6" fill="rgba(216,90,48,0.5)" stroke="#d85a30"/><circle cx="40" cy="80" r="6" fill="rgba(216,90,48,0.5)" stroke="#d85a30"/><circle cx="80" cy="80" r="6" fill="rgba(216,90,48,0.5)" stroke="#d85a30"/>`},
+    after:{label:'На β-лактаме',note:'Массивный лизис бактерий',color:'#1d9e75',
+      svg:`<circle cx="40" cy="40" r="6" fill="none" stroke="#1d9e75" stroke-width="1" stroke-dasharray="2 2"/><circle cx="60" cy="45" r="6" fill="none" stroke="#1d9e75" stroke-width="1" stroke-dasharray="2 2"/><circle cx="80" cy="40" r="6" fill="none" stroke="#1d9e75" stroke-width="1" stroke-dasharray="2 2"/><text x="60" y="75" text-anchor="middle" font-size="9" fill="#1d9e75">лизис</text>`},
+    caption:'β-лактамы — бактерицидные антибиотики. Действуют только на делящиеся бактерии в фазе роста.'
+  },
+  drugs: {
+    cols:['МНН','Поколение/класс','Спектр','Ключевая устойчивость','Применение'],
+    rows:[
+      ['Амоксициллин','Аминопенициллин','Грам+ + часть грам−','β-лактамазы','Отит, тонзиллит, ВП'],
+      ['Амоксициллин/клавуланат','Защищённый','Широкий','ESBL','ЛОР, ИМП, обостр. ХОБЛ'],
+      ['Ампициллин','Аминопенициллин','Грам+, Listeria','β-лактамазы','Менингит у новорожд.'],
+      ['Цефазолин','Цефалоспорин I','Грам+, некот. грам−','—','Периоперат. профил.'],
+      ['Цефтриаксон','Цефалоспорин III','Широкий, проник. в ЦНС','ESBL','Менингит, ВП, пиелонеф.'],
+      ['Цефепим','Цефалоспорин IV','Очень широкий','ESBL, AmpC','Нозок. инф., фебр. нейтроп.'],
+      ['Меропенем','Карбапенем','Сверхширокий','Карбапенемазы','Тяжёлые нозок. инф.'],
+      ['Азтреонам','Монобактам','Только грам−','—','Аллергия на пенициллины']
+    ]
+  }
+},
+
+fluoroq: {
+  title: 'Фторхинолоны',
+  sub: 'Ингибиция ДНК-гиразы и топоизомеразы IV',
+  system: 'Противомикробные средства',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#d85a30',
+      title:'Блокада бактериальных топоизомераз',
+      text:'Ципрофлоксацин, левофлоксацин проникают в бактериальную клетку и связываются с ДНК-гиразой (грам−) или топоизомеразой IV (грам+). Стабилизируют комплекс «фермент-ДНК-разрыв» → разрыв ДНК.',
+      formula:'Фторхинолон + ДНК-гираза/топо-IV → необратимый разрыв ДНК',
+      svg: svgEnzymeBlock('ДНК-гираза','ДНК-спираль','Репликация ⊣','Ципрофлоксацин')
+    },
+    {
+      level:'Клеточный уровень', color:'#3b8bd4',
+      title:'Остановка репликации, апоптоз',
+      text:'Двухцепочечные разрывы ДНК → активация SOS-ответа → блок клеточного деления → гибель бактерии. Эффект — бактерицидный, концентрационно-зависимый (чем выше пик, тем сильнее эффект).',
+      formula:'↓Репликация + ↑SOS → бактерицидность (Cmax/MIC критерий)',
+      svg: svgCellCascade('ДНК-разрыв','↓Репликация','Гибель')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Хорошее проникновение в ткани',
+      text:'Высокая биодоступность п/о (≥90%), отличное проникновение в лёгкие, простату, кости, желчь, внутрь клеток (активны против внутриклеточных патогенов — Legionella, Chlamydia).',
+      formula:'Проник. в лёгкие, простату, кости, внутрь клеток',
+      svg: svgOrganBeforeAfter('Инфекция в тканях','Эрадикация','Посев +','Посев −')
+    },
+    {
+      level:'Системный уровень', color:'#7f77dd',
+      title:'Широкий спектр + серьёзные ПЭ',
+      text:'Эффективны при сложных ИМП, пневмониях, интраабдоминальных инфекциях, простатите, туберкулёзе (2-я линия). Побочные: тендинит/разрыв ахиллова сухожилия, удлинение QT, C. difficile, дизгликемия.',
+      formula:'ШС + проникновение → эффективен | Но: тендинит, QT, CDI',
+      svg: svgSystemic('Фторхинолон',['ДНК-гираза⊣','ДНК-разрыв','Бактерицид.'],[['Пневмония','респ. фторхинолоны'],['Простатит','препарат выбора'],['Тендинит','5–20%']])
+    }
+  ],
+  patho: {
+    before:{label:'Активная бактер. репликация',note:'Колонии в очаге инфекции',color:'#d85a30',
+      svg:`<path d="M30 60 Q35 40 45 45 T60 40 T75 50 T90 45" fill="none" stroke="#d85a30" stroke-width="2"/><path d="M30 70 Q35 50 45 55 T60 50 T75 60 T90 55" fill="none" stroke="#d85a30" stroke-width="2"/>`},
+    after:{label:'На фторхинолоне',note:'Фрагментация ДНК',color:'#1d9e75',
+      svg:`<path d="M30 60 L38 65" stroke="#1d9e75" stroke-width="1.5"/><path d="M48 55 L55 62" stroke="#1d9e75" stroke-width="1.5"/><path d="M65 58 L73 52" stroke="#1d9e75" stroke-width="1.5"/><text x="60" y="85" text-anchor="middle" font-size="9" fill="#1d9e75">ДНК-разрывы</text>`},
+    caption:'Фторхинолоны — единственный класс антибиотиков, напрямую вызывающий разрывы бактериальной ДНК.'
+  },
+  drugs: {
+    cols:['МНН','Поколение','Спектр','Ключевые показания','ПЭ-акцент'],
+    rows:[
+      ['Ципрофлоксацин','II','Грам− ++, Pseudomonas','ИМП, простатит, кишечные инф.','CDI'],
+      ['Левофлоксацин','III (респ.)','+пневмококк, атипич.','ВП, ВАП, синусит','QT-удлинение'],
+      ['Моксифлоксацин','IV (респ.)','+анаэробы','ВП, интраабдом., ТБ','QT, гепатотокс.'],
+      ['Офлоксацин','II','Как ципро, но хуже','ИМП, простатит','Дизгликемия']
+    ]
+  }
+},
+
+/* ────────────────────────────────────────────
+   ONCOLOGY
+──────────────────────────────────────────── */
+
+target: {
+  title: 'Таргетные препараты (ингибиторы ТК)',
+  sub: 'Ингибиция рецепторных тирозинкиназ',
+  system: 'Онкология',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#993556',
+      title:'Блокада ATP-связывающего кармана',
+      text:'Иматиниб (BCR-ABL), эрлотиниб (EGFR), трастузумаб (HER2) — связываются либо с ATP-связывающим карманом внутриклеточного ТК-домена, либо с внеклеточной частью рецептора. Блокируют фосфорилирование субстратов.',
+      formula:'ИТК + ATP-сайт → ↓аутофосфорилирование → ↓сигнал',
+      svg: svgEnzymeBlock('Тирозинкиназа','ATP-сайт','Фосфорил. ⊣','Иматиниб')
+    },
+    {
+      level:'Клеточный уровень', color:'#3b8bd4',
+      title:'Остановка пролиферативных сигналов',
+      text:'↓активность MAPK/ERK, PI3K/Akt, STAT — путей роста и выживания. Остановка клеточного цикла на G1/S. Индукция апоптоза через BAX/BAK. В опухолях с «драйверной» мутацией — резкая селективная гибель.',
+      formula:'↓MAPK, ↓PI3K → арест G1/S → апоптоз',
+      svg: svgCellCascade('ТК⊣','↓MAPK','Апоптоз')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Селективное действие на опухоль',
+      text:'Эффект зависит от «oncogene addiction» — опухоль, зависящая от конкретной мутации, крайне чувствительна к её ингибитору. Классический пример: BCR-ABL при ХМЛ и иматиниб — ремиссия у >80%.',
+      formula:'Опухоль с драйв.мутацией → высокая селективность',
+      svg: svgOrganBeforeAfter('Опухоль ↑↑','Ремиссия','Массивная опухоль','Резидуальные клетки')
+    },
+    {
+      level:'Системный уровень', color:'#7f77dd',
+      title:'Революция онкологии: ремиссия без цитостатиков',
+      text:'ХМЛ: иматиниб — 10-летняя выживаемость >85% (раньше было <20%). НМРЛ с EGFR-мутацией: эрлотиниб/осимертиниб. HER2+ РМЖ: трастузумаб — ↓рецидивов на 40%.',
+      formula:'ХМЛ: 10-летняя ВЫЖ >85% | EGFR+ НМРЛ: PFS 18 мес | HER2+ РМЖ: ↓рец. −40%',
+      svg: svgSystemic('ИТК',['ТК⊣','↓Пролифер.','Апоптоз'],[['ХМЛ','выж. >85%'],['EGFR+ НМРЛ','ответ 70%'],['HER2+ РМЖ','−40% рецид.']])
+    }
+  ],
+  patho: {
+    before:{label:'ХМЛ до терапии',note:'Гиперактивная BCR-ABL, лейкоциты',color:'#d85a30',
+      svg:`<circle cx="40" cy="40" r="4" fill="#d85a30"/><circle cx="55" cy="35" r="4" fill="#d85a30"/><circle cx="70" cy="40" r="4" fill="#d85a30"/><circle cx="85" cy="35" r="4" fill="#d85a30"/><circle cx="45" cy="55" r="4" fill="#d85a30"/><circle cx="60" cy="60" r="4" fill="#d85a30"/><circle cx="75" cy="55" r="4" fill="#d85a30"/><circle cx="40" cy="75" r="4" fill="#d85a30"/><circle cx="60" cy="80" r="4" fill="#d85a30"/><circle cx="80" cy="75" r="4" fill="#d85a30"/><text x="60" y="100" text-anchor="middle" font-size="8" fill="#d85a30">WBC 250×10⁹/л</text>`},
+    after:{label:'На иматинибе',note:'Молекулярная ремиссия',color:'#1d9e75',
+      svg:`<circle cx="50" cy="55" r="3" fill="#1d9e75"/><circle cx="70" cy="55" r="3" fill="#1d9e75"/><circle cx="60" cy="75" r="3" fill="#1d9e75"/><text x="60" y="100" text-anchor="middle" font-size="8" fill="#1d9e75">WBC 6×10⁹/л</text>`},
+    caption:'Иматиниб в ХМЛ — первый в истории «таргет» с чёткой молекулярной мишенью. Превратил смертельное заболевание в хроническое.'
+  },
+  drugs: {
+    cols:['МНН','Мишень','Показание','Формат','Ответ'],
+    rows:[
+      ['Иматиниб','BCR-ABL','ХМЛ, ГИСО','Табл.','Гематол. ремис. >85%'],
+      ['Нилотиниб','BCR-ABL (II поколение)','ХМЛ, резист. к иматинибу','Табл.','↓БЦР-АБЛ быстрее'],
+      ['Эрлотиниб','EGFR','НМРЛ с EGFR-мутацией','Табл.','Ответ 70%'],
+      ['Гефитиниб','EGFR','НМРЛ с EGFR-мутацией','Табл.','PFS 10–13 мес'],
+      ['Осимертиниб','EGFR T790M','НМРЛ, резист. к I пок.','Табл.','PFS 18 мес'],
+      ['Трастузумаб','HER2 (мАТ)','HER2+ РМЖ, РЖ','В/в','−40% рецидивов'],
+      ['Бевацизумаб','VEGF (мАТ)','РМЖ, РТК, НМРЛ','В/в','+мес OS'],
+      ['Сорафениб','Мульти-киназа','ПКР, ГЦК','Табл.','Замедление прогрес.'],
+      ['Ибрутиниб','BTK','ХЛЛ, мант. лимфома','Табл.','Ответ >90%']
+    ]
+  }
+},
+
+immuno: {
+  title: 'Иммунотерапия (ингибиторы КТ)',
+  sub: 'Блокада PD-1/PD-L1, CTLA-4',
+  system: 'Онкология',
+  steps: [
+    {
+      level:'Молекулярный уровень', color:'#993556',
+      title:'Разблокировка Т-клеточного ответа',
+      text:'Опухолевые клетки экспрессируют PD-L1 → связывает PD-1 на Т-лимфоците → инактивация. Пембролизумаб/ниволумаб — моноклональные антитела, блокирующие PD-1. Ипилимумаб — анти-CTLA-4.',
+      formula:'Анти-PD-1 + PD-1 → Т-клетка остаётся активной',
+      svg: svgReceptorBlock('PD-1','Пембролизумаб','PD-L1 опухоли','#993556')
+    },
+    {
+      level:'Клеточный уровень', color:'#3b8bd4',
+      title:'Реактивация цитотоксических Т-клеток',
+      text:'Без блока PD-1 Т-клетки пролиферируют, распознают опухолевые антигены (неоантигены), выделяют перфорин и гранзимы → лизис опухолевых клеток. Формируется иммунологическая память.',
+      formula:'↑Т-клет. активность → перфорин/гранзим → лизис опухоли',
+      svg: svgCellCascade('Т-клетка↑','Перфорин↑','Лизис')
+    },
+    {
+      level:'Тканевый уровень', color:'#ef9f27',
+      title:'Иммунная инфильтрация опухоли',
+      text:'«Холодные» опухоли (без Т-клеток) плохо реагируют. «Горячие» (с инфильтрацией CD8+) — хорошо. Маркёры: PD-L1 на опухолях ≥50%, MSI-high, TMB-high — предикторы ответа.',
+      formula:'PD-L1 ≥ 50% + TMB-high → ответ до 45%',
+      svg: svgOrganBeforeAfter('Холодная опухоль','Горячая','Нет Т-клеток','CD8+ инфильтрация')
+    },
+    {
+      level:'Системный уровень', color:'#7f77dd',
+      title:'Длительные ремиссии + иммунные ПЭ',
+      text:'Меланома: пембролизумаб — 5-летняя выж. 40% (было 5%). НМРЛ: 5-летняя выж. выросла с 5 до 25%. Иммуно-опосредованные ПЭ: пневмонит, гепатит, колит, тиреоидит.',
+      formula:'Меланома 5-ВЫЖ: 5% → 40% | Но: иммунные ПЭ (пневмонит, колит)',
+      svg: svgSystemic('Анти-PD-1',['Т-клет.↑','Перфорин','Память'],[['Меланома 5-ВЫЖ','5%→40%'],['НМРЛ PD-L1+','ответ 45%'],['Иммунные ПЭ','требуют ГКС']])
+    }
+  ],
+  patho: {
+    before:{label:'«Холодная» опухоль',note:'Т-клетки заблокированы PD-L1',color:'#d85a30',
+      svg:`<ellipse cx="60" cy="55" rx="40" ry="30" fill="rgba(216,90,48,0.15)" stroke="#d85a30" stroke-width="2"/><circle cx="30" cy="30" r="4" fill="rgba(100,100,100,0.3)"/><circle cx="95" cy="30" r="4" fill="rgba(100,100,100,0.3)"/><circle cx="30" cy="80" r="4" fill="rgba(100,100,100,0.3)"/><text x="60" y="58" text-anchor="middle" font-size="9" fill="#d85a30">опухоль</text>`},
+    after:{label:'На анти-PD-1',note:'Массивная Т-клеточная инфильтрация',color:'#1d9e75',
+      svg:`<ellipse cx="60" cy="55" rx="40" ry="30" fill="rgba(29,158,117,0.08)" stroke="#1d9e75" stroke-width="2" stroke-dasharray="3 2"/><circle cx="40" cy="45" r="3" fill="#1d9e75"/><circle cx="55" cy="40" r="3" fill="#1d9e75"/><circle cx="70" cy="50" r="3" fill="#1d9e75"/><circle cx="50" cy="60" r="3" fill="#1d9e75"/><circle cx="75" cy="65" r="3" fill="#1d9e75"/><circle cx="60" cy="70" r="3" fill="#1d9e75"/>`},
+    caption:'Гистологически эффективная иммунотерапия превращает «холодную» опухоль (без лимфоцитов) в «горячую» с активной CD8+ инфильтрацией.'
+  },
+  drugs: {
+    cols:['МНН','Мишень','Класс','Показания','Ответ'],
+    rows:[
+      ['Ниволумаб','PD-1','мАТ','Меланома, НМРЛ, ПКР, ГЦК','ORR 20–45%'],
+      ['Пембролизумаб','PD-1','мАТ','Меланома, НМРЛ, РГШ, MSI-H','ORR 25–45%'],
+      ['Атезолизумаб','PD-L1','мАТ','НМРЛ, РМП, ТНРМЖ','ORR 15–30%'],
+      ['Дурвалумаб','PD-L1','мАТ','НМРЛ III ст. (после ХЛТ)','↑PFS'],
+      ['Ипилимумаб','CTLA-4','мАТ','Меланома (+ниво)','ORR 15%'],
+      ['Цемиплимаб','PD-1','мАТ','Плоскокл. рак кожи','ORR 47%']
+    ]
+  }
+}
+
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   SVG GENERATORS (reusable)
+═══════════════════════════════════════════════════════════════ */
+
+function svgReceptorBlock(receptorName, drugName, endogName, color) {
+  return `<svg viewBox="0 0 480 280" width="100%" style="max-height:260px">
+    <defs><marker id="ar-${color.replace('#','')}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+    <rect x="20" y="120" width="440" height="40" rx="4" fill="${color}11" stroke="${color}44" stroke-width="1"/>
+    <text x="240" y="144" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="11" fill="#6b849c">Клеточная мембрана</text>
+    <rect x="170" y="90" width="140" height="70" rx="8" fill="${color}22" stroke="${color}" stroke-width="1.5"/>
+    <text x="240" y="122" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="13" fill="${color}" font-weight="500">${receptorName}</text>
+    <text x="240" y="138" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="10" fill="#6b849c">заблокирован</text>
+    <circle cx="240" cy="80" r="14" fill="${color}33" stroke="${color}" stroke-width="1.5">
+      <animate attributeName="cy" values="50;85;85" dur="1.5s" fill="freeze"/>
+      <animate attributeName="r" values="14;16;14" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+    </circle>
+    <text x="240" y="84" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="${color}">ЛС</text>
+    <circle cx="100" cy="60" r="12" fill="#d85a3022" stroke="#d85a30" stroke-width="1" stroke-dasharray="3 2">
+      <animate attributeName="cx" values="100;155;155" dur="1.2s" fill="freeze"/>
+    </circle>
+    <text x="100" y="64" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#c24a20">END</text>
+    <text x="155" y="72" font-family="sans-serif" font-size="16" fill="#d85a30" opacity="0">✕<animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.2s" fill="freeze"/></text>
+    <text x="95" y="32" font-family="'Outfit',sans-serif" font-size="11" fill="#6b849c">${endogName}</text>
+    <text x="255" y="32" font-family="'Outfit',sans-serif" font-size="11" fill="${color}">${drugName}</text>
+    <line x1="240" y1="64" x2="240" y2="89" stroke="${color}" stroke-width="1.5" marker-end="url(#ar-${color.replace('#','')})" stroke-dasharray="4 2">
+      <animate attributeName="stroke-dashoffset" values="16;0" dur="0.8s" repeatCount="indefinite"/>
+    </line>
+    <ellipse cx="300" cy="200" rx="70" ry="22" fill="#7f77dd18" stroke="#7f77dd55" stroke-width="1" stroke-dasharray="4 2"/>
+    <text x="300" y="205" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="11" fill="#7f77dd">Сигнальный каскад: заблокирован</text>
+  </svg>`;
+}
+
+function svgCellCascade(node1, node2, node3) {
+  return `<svg viewBox="0 0 480 280" width="100%" style="max-height:260px">
+    <defs><marker id="arC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+    <rect x="20" y="30" width="440" height="220" rx="20" fill="#1d9e7508" stroke="#1d9e7540" stroke-width="1" stroke-dasharray="6 3"/>
+    <text x="50" y="52" font-family="'Outfit',sans-serif" font-size="11" fill="#1d9e75">Внутри клетки</text>
+    <rect x="60" y="100" width="110" height="80" rx="12" fill="#3b8bd415" stroke="#3b8bd470" stroke-width="1"/>
+    <text x="115" y="135" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="13" fill="#3b8bd4" font-weight="500">${node1}</text>
+    <text x="115" y="155" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="10" fill="#6b849c">1-й мессенджер</text>
+    <rect x="185" y="100" width="110" height="80" rx="12" fill="#7f77dd15" stroke="#7f77dd70" stroke-width="1"/>
+    <text x="240" y="135" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="13" fill="#7f77dd" font-weight="500">${node2}</text>
+    <text x="240" y="155" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="10" fill="#6b849c">Медиатор</text>
+    <rect x="310" y="100" width="110" height="80" rx="12" fill="#ef9f2715" stroke="#ef9f2770" stroke-width="1"/>
+    <text x="365" y="135" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="13" fill="#ef9f27" font-weight="500">${node3}</text>
+    <text x="365" y="155" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="10" fill="#6b849c">Эффектор</text>
+    <line x1="172" y1="140" x2="183" y2="140" stroke="#6b849c" stroke-width="1.2" marker-end="url(#arC)" stroke-dasharray="4 2"><animate attributeName="stroke-dashoffset" values="16;0" dur="1s" repeatCount="indefinite"/></line>
+    <line x1="297" y1="140" x2="308" y2="140" stroke="#6b849c" stroke-width="1.2" marker-end="url(#arC)" stroke-dasharray="4 2"><animate attributeName="stroke-dashoffset" values="16;0" dur="1s" repeatCount="indefinite"/></line>
+  </svg>`;
+}
+
+function svgEnzymeBlock(enzName, substr, product, drug) {
+  return `<svg viewBox="0 0 480 280" width="100%" style="max-height:260px">
+    <defs><marker id="arE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+    <!-- Substrate -->
+    <rect x="20" y="115" width="90" height="50" rx="8" fill="#3b8bd418" stroke="#3b8bd470" stroke-width="1"/>
+    <text x="65" y="138" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="12" fill="#3b8bd4" font-weight="500">${substr}</text>
+    <text x="65" y="153" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="10" fill="#6b849c">субстрат</text>
+    <!-- Enzyme -->
+    <ellipse cx="240" cy="140" rx="80" ry="35" fill="#ef9f2715" stroke="#ef9f2775" stroke-width="1.2"/>
+    <text x="240" y="138" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="13" fill="#ef9f27" font-weight="500">${enzName}</text>
+    <text x="240" y="155" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="10" fill="#6b849c">активный центр</text>
+    <!-- Product -->
+    <rect x="370" y="115" width="90" height="50" rx="8" fill="#1d9e7515" stroke="#1d9e7570" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="415" y="138" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="11" fill="#1d9e75">${product}</text>
+    <text x="415" y="153" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="10" fill="#6b849c">заблокирован</text>
+    <!-- Drug (blocker) -->
+    <circle cx="240" cy="70" r="18" fill="#d85a3030" stroke="#d85a30" stroke-width="1.5">
+      <animate attributeName="cy" values="40;100;100" dur="1.5s" fill="freeze"/>
+    </circle>
+    <text x="240" y="74" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="10" fill="#d85a30" font-weight="500">${drug}</text>
+    <!-- Arrows -->
+    <line x1="110" y1="140" x2="158" y2="140" stroke="#6b849c" stroke-width="1.2" marker-end="url(#arE)"/>
+    <line x1="320" y1="140" x2="368" y2="140" stroke="#6b849c" stroke-width="1.2" marker-end="url(#arE)" stroke-dasharray="4 2"/>
+    <text x="340" y="130" font-family="'Outfit',sans-serif" font-size="10" fill="#d85a30">✕</text>
+  </svg>`;
+}
+
+function svgIonChannel(channelName, drug) {
+  return `<svg viewBox="0 0 480 280" width="100%" style="max-height:260px">
+    <rect x="20" y="90" width="440" height="100" rx="4" fill="#3b8bd408" stroke="#3b8bd440" stroke-width="1"/>
+    <text x="40" y="110" font-family="'Outfit',sans-serif" font-size="11" fill="#6b849c">Клеточная мембрана</text>
+    <!-- Channel (two rects = subunits) -->
+    <rect x="200" y="70" width="24" height="140" rx="4" fill="#ef9f2720" stroke="#ef9f27" stroke-width="1.5"/>
+    <rect x="256" y="70" width="24" height="140" rx="4" fill="#ef9f2720" stroke="#ef9f27" stroke-width="1.5"/>
+    <text x="240" y="62" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="12" fill="#ef9f27" font-weight="500">${channelName}</text>
+    <!-- Ions (blocked outside) -->
+    <circle cx="140" cy="100" r="9" fill="#ef9f2740" stroke="#ef9f27" stroke-width="1"/>
+    <text x="140" y="104" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#ef9f27">Ca²⁺</text>
+    <circle cx="120" cy="140" r="9" fill="#ef9f2740" stroke="#ef9f27" stroke-width="1"/>
+    <text x="120" y="144" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#ef9f27">Ca²⁺</text>
+    <!-- Drug plug -->
+    <circle cx="240" cy="140" r="14" fill="#d85a30" opacity="0.8">
+      <animate attributeName="cy" values="45;140" dur="1.2s" fill="freeze"/>
+    </circle>
+    <text x="240" y="144" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="10" fill="white">${drug.slice(0,3)}</text>
+    <!-- Blocked arrows -->
+    <line x1="150" y1="100" x2="195" y2="130" stroke="#d85a30" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arC)"/>
+    <text x="160" y="80" font-family="'Outfit',sans-serif" font-size="12" fill="#d85a30">⊣</text>
+    <text x="420" y="130" font-family="'Outfit',sans-serif" font-size="10" fill="#6b849c" text-anchor="end">вход Ca²⁺ ↓↓</text>
+  </svg>`;
+}
+
+function svgOrganBeforeAfter(beforeLabel, afterLabel, beforeNote, afterNote) {
+  return `<svg viewBox="0 0 480 280" width="100%" style="max-height:260px">
+    <text x="120" y="30" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#d85a30">ДО ТЕРАПИИ</text>
+    <rect x="40" y="50" width="160" height="160" rx="16" fill="#d85a3008" stroke="#d85a3070" stroke-width="1.5"/>
+    <text x="120" y="130" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="13" fill="#d85a30" font-weight="500">${beforeLabel}</text>
+    <text x="120" y="150" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="11" fill="#6b849c">${beforeNote}</text>
+    <text x="240" y="135" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="24" fill="#6b849c">→</text>
+    <text x="360" y="30" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#1d9e75">ПОСЛЕ ТЕРАПИИ</text>
+    <rect x="280" y="50" width="160" height="160" rx="16" fill="#1d9e7508" stroke="#1d9e7570" stroke-width="1.5"/>
+    <text x="360" y="130" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="13" fill="#1d9e75" font-weight="500">${afterLabel}</text>
+    <text x="360" y="150" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="11" fill="#6b849c">${afterNote}</text>
+  </svg>`;
+}
+
+function svgSystemic(centerText, effects, outcomes) {
+  const effectsY = 55;
+  const outcomesY = 215;
+  return `<svg viewBox="0 0 480 280" width="100%" style="max-height:260px">
+    <rect x="165" y="120" width="150" height="44" rx="10" fill="#3b8bd430" stroke="#3b8bd4" stroke-width="1.5"/>
+    <text x="240" y="148" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="13" fill="#2a6ba0" font-weight="500">${centerText}</text>
+    ${effects.map((e, i) => {
+      const x = 20 + i * 155;
+      return `<rect x="${x}" y="30" width="130" height="48" rx="8" fill="#1d9e7518" stroke="#1d9e7570" stroke-width="1"/>
+        <text x="${x+65}" y="${effectsY}" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="12" fill="#0d7555" font-weight="500">${e}</text>`;
+    }).join('')}
+    ${outcomes.map((o, i) => {
+      const x = 20 + i * 155;
+      return `<rect x="${x}" y="195" width="130" height="60" rx="8" fill="#d85a3015" stroke="#d85a3070" stroke-width="1"/>
+        <text x="${x+65}" y="219" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="12" fill="#b54820" font-weight="500">${o[0]}</text>
+        <text x="${x+65}" y="238" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9a3d1c">${o[1]}</text>`;
+    }).join('')}
+  </svg>`;
+}
+
+</script>
+<script>
+const moduleCards = [
+  { id:'beta', sys:'cvs', count:'6 препаратов', color:'#2a6ba0', iconBg:'rgba(59,139,212,0.10)', badge:'ССС', badgeBg:'rgba(59,139,212,0.10)', badgeColor:'#2a6ba0', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b8bd4" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' },
+  { id:'acei', sys:'cvs', count:'8 препаратов', color:'#2a6ba0', iconBg:'rgba(59,139,212,0.10)', badge:'ССС', badgeBg:'rgba(59,139,212,0.10)', badgeColor:'#2a6ba0', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b8bd4" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>' },
+  { id:'ccb', sys:'cvs', count:'5 препаратов', color:'#2a6ba0', iconBg:'rgba(59,139,212,0.10)', badge:'ССС', badgeBg:'rgba(59,139,212,0.10)', badgeColor:'#2a6ba0', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b8bd4" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>' },
+  { id:'diur', sys:'cvs', count:'7 препаратов', color:'#2a6ba0', iconBg:'rgba(59,139,212,0.10)', badge:'ССС', badgeBg:'rgba(59,139,212,0.10)', badgeColor:'#2a6ba0', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b8bd4" stroke-width="1.5"><path d="M12 2v6m0 0c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/></svg>' },
+  { id:'anticoag', sys:'cvs', count:'8 препаратов', color:'#2a6ba0', iconBg:'rgba(59,139,212,0.10)', badge:'ССС', badgeBg:'rgba(59,139,212,0.10)', badgeColor:'#2a6ba0', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b8bd4" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>' },
+  { id:'statins', sys:'cvs', count:'6 препаратов', color:'#2a6ba0', iconBg:'rgba(59,139,212,0.10)', badge:'ССС', badgeBg:'rgba(59,139,212,0.10)', badgeColor:'#2a6ba0', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b8bd4" stroke-width="1.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>' },
+  { id:'ssri', sys:'cns', count:'8 препаратов', color:'#4b42a0', iconBg:'rgba(127,119,221,0.10)', badge:'ЦНС', badgeBg:'rgba(127,119,221,0.10)', badgeColor:'#4b42a0', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7f77dd" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 0 1 6 6"/></svg>' },
+  { id:'antipsych', sys:'cns', count:'10 препаратов', color:'#4b42a0', iconBg:'rgba(127,119,221,0.10)', badge:'ЦНС', badgeBg:'rgba(127,119,221,0.10)', badgeColor:'#4b42a0', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7f77dd" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>' },
+  { id:'opioid', sys:'cns', count:'6 препаратов', color:'#4b42a0', iconBg:'rgba(127,119,221,0.10)', badge:'ЦНС', badgeBg:'rgba(127,119,221,0.10)', badgeColor:'#4b42a0', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7f77dd" stroke-width="1.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>' },
+  { id:'insulin', sys:'endo', count:'7 препаратов', color:'#0d7555', iconBg:'rgba(29,158,117,0.10)', badge:'Эндокрино', badgeBg:'rgba(29,158,117,0.10)', badgeColor:'#0d7555', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d9e75" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M6.343 6.343a8 8 0 1 0 11.314 11.314"/></svg>' },
+  { id:'metf', sys:'endo', count:'10 препаратов', color:'#0d7555', iconBg:'rgba(29,158,117,0.10)', badge:'Эндокрино', badgeBg:'rgba(29,158,117,0.10)', badgeColor:'#0d7555', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d9e75" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>' },
+  { id:'gcs', sys:'endo', count:'5 препаратов', color:'#0d7555', iconBg:'rgba(29,158,117,0.10)', badge:'Эндокрино', badgeBg:'rgba(29,158,117,0.10)', badgeColor:'#0d7555', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d9e75" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+  { id:'beta2', sys:'resp', count:'4 препарата', color:'#b57a15', iconBg:'rgba(239,159,39,0.12)', badge:'Дыхание', badgeBg:'rgba(239,159,39,0.12)', badgeColor:'#b57a15', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b57a15" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 8v4l3 3"/></svg>' },
+  { id:'ics', sys:'resp', count:'5 препаратов', color:'#b57a15', iconBg:'rgba(239,159,39,0.12)', badge:'Дыхание', badgeBg:'rgba(239,159,39,0.12)', badgeColor:'#b57a15', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b57a15" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' },
+  { id:'betalact', sys:'abx', count:'8 препаратов', color:'#b54820', iconBg:'rgba(216,90,48,0.10)', badge:'Антибиотики', badgeBg:'rgba(216,90,48,0.10)', badgeColor:'#b54820', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b54820" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>' },
+  { id:'fluoroq', sys:'abx', count:'4 препарата', color:'#b54820', iconBg:'rgba(216,90,48,0.10)', badge:'Антибиотики', badgeBg:'rgba(216,90,48,0.10)', badgeColor:'#b54820', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b54820" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>' },
+  { id:'target', sys:'onco', count:'9 препаратов', color:'#993556', iconBg:'rgba(212,83,126,0.10)', badge:'Онкология', badgeBg:'rgba(212,83,126,0.10)', badgeColor:'#993556', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>' },
+  { id:'immuno', sys:'onco', count:'6 препаратов', color:'#993556', iconBg:'rgba(212,83,126,0.10)', badge:'Онкология', badgeBg:'rgba(212,83,126,0.10)', badgeColor:'#993556', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' },
+];
+
+let currentModuleId = null;
+let currentStep = 0;
+let currentFilter = 'all';
+
+function renderModules(filter, search) {
+  const grid = document.getElementById('modules-grid');
+  let filtered = moduleCards.map(card => ({ ...card, ...MODULES[card.id] }));
+  if (filter && filter !== 'all') filtered = filtered.filter(m => m.sys === filter);
+  if (search) {
+    const q = search.toLowerCase();
+    filtered = filtered.filter(m => m.title.toLowerCase().includes(q) || m.sub.toLowerCase().includes(q));
+  }
+  grid.innerHTML = filtered.map(m => `
+    <a class="module-card" href="#" onclick="openModule('${m.id}'); return false;" style="--accent-color:${m.color}">
+      <div class="module-card-top">
+        <div class="module-icon" style="background:${m.iconBg};border:1px solid var(--border)">${m.icon}</div>
+        <span class="module-badge" style="background:${m.badgeBg};color:${m.badgeColor}">${m.badge}</span>
+      </div>
+      <h3>${m.title}</h3>
+      <p>${m.sub}</p>
+      <div class="module-card-footer">
+        <span class="module-count">${m.count}</span>
+        <span class="module-arrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+      </div>
+    </a>
+  `).join('');
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-pills .pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderModules(f);
+}
+
+function filterModules(val) { renderModules(currentFilter, val); }
+
+function showHome() {
+  document.getElementById('home-page').style.display = 'block';
+  document.getElementById('module-page').classList.remove('active');
+  window.scrollTo(0, 0);
+}
+
+function openModule(id) {
+  if (!MODULES[id]) return;
+  currentModuleId = id;
+  const m = MODULES[id];
+  const meta = moduleCards.find(c => c.id === id);
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('module-page').classList.add('active');
+  document.getElementById('module-title-header').textContent = m.title;
+  document.getElementById('module-subtitle-header').textContent = m.sub;
+  document.getElementById('module-system-label').textContent = m.system;
+  document.getElementById('module-icon-header').style.background = meta.iconBg;
+  document.getElementById('module-icon-header').innerHTML = meta.icon;
+  currentStep = 0;
+  document.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.step-tab').classList.add('active');
+  document.querySelectorAll('.step-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-mechanism').classList.add('active');
+  renderStep();
+  renderCascade();
+  renderPatho();
+  renderDrugs();
+  window.scrollTo(0, 0);
+}
+
+function openTab(name, el) {
+  document.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.step-content').forEach(c => c.classList.remove('active'));
+  const tab = document.getElementById('tab-' + name);
+  if (tab) { tab.classList.add('active'); tab.classList.add('fade-in'); setTimeout(() => tab.classList.remove('fade-in'), 400); }
+}
+
+function renderStep() {
+  if (!currentModuleId) return;
+  const steps = MODULES[currentModuleId].steps;
+  const s = steps[currentStep];
+  const canvas = document.getElementById('anim-canvas');
+  const info = document.getElementById('step-info');
+  canvas.innerHTML = s.svg;
+  canvas.classList.add('fade-in');
+  setTimeout(() => canvas.classList.remove('fade-in'), 400);
+  info.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem">
+      <span style="font-family:var(--font-mono);font-size:10px;color:${s.color};background:${s.color}18;border:1px solid ${s.color}40;padding:2px 10px;border-radius:4px;letter-spacing:0.06em;text-transform:uppercase">${s.level}</span>
+    </div>
+    <h4>${s.title}</h4>
+    <p style="margin-top:0.5rem">${s.text}</p>
+    <code class="formula">${s.formula}</code>
+  `;
+  const dots = document.getElementById('step-dots');
+  dots.innerHTML = steps.map((_, i) => `<div class="step-dot ${i === currentStep ? 'active' : ''}"></div>`).join('');
+  document.getElementById('btn-prev').disabled = currentStep === 0;
+  document.getElementById('btn-next').disabled = currentStep === steps.length - 1;
+  document.querySelectorAll('.cascade-dot').forEach((d, i) => d.classList.toggle('active', i === currentStep));
+  document.querySelectorAll('.cascade-text').forEach((d, i) => d.classList.toggle('active', i === currentStep));
+}
+
+function nextStep() {
+  const steps = MODULES[currentModuleId].steps;
+  if (currentStep < steps.length - 1) { currentStep++; renderStep(); }
+}
+function prevStep() { if (currentStep > 0) { currentStep--; renderStep(); } }
+
+function renderCascade() {
+  if (!currentModuleId) return;
+  const steps = MODULES[currentModuleId].steps;
+  const container = document.getElementById('cascade-nodes');
+  container.innerHTML = steps.map((s, i) => `
+    <div class="cascade-node">
+      <div class="cascade-dot ${i === 0 ? 'active' : ''}">${i+1}</div>
+      <div class="cascade-info">
+        <div class="cascade-level">${s.level}</div>
+        <div class="cascade-text ${i === 0 ? 'active' : ''}">${s.title}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPatho() {
+  if (!currentModuleId) return;
+  const m = MODULES[currentModuleId];
+  if (!m.patho) return;
+  document.getElementById('patho-caption').textContent = m.patho.caption;
+  const slider = document.getElementById('patho-slider');
+  const b = m.patho.before, a = m.patho.after;
+  slider.innerHTML = `
+    <div class="slider-panel after" style="border-right: 2px solid ${a.color}">
+      <div class="panel-label" style="background:${a.color}20;color:${a.color}">${a.label}</div>
+      <svg width="120" height="100" viewBox="0 0 120 100">${a.svg}</svg>
+      <p style="font-size:12px;color:${a.color};text-align:center;max-width:180px;line-height:1.5">${a.note}</p>
+    </div>
+    <div class="slider-panel before">
+      <div class="panel-label" style="background:${b.color}20;color:${b.color}">${b.label}</div>
+      <svg width="120" height="100" viewBox="0 0 120 100">${b.svg}</svg>
+      <p style="font-size:12px;color:${b.color};text-align:center;max-width:180px;line-height:1.5">${b.note}</p>
+    </div>
+    <div class="slider-handle" id="slider-handle"></div>
+  `;
+  initSlider();
+}
+
+function initSlider() {
+  const wrap = document.getElementById('patho-slider');
+  if (!wrap) return;
+  const handle = wrap.querySelector('#slider-handle');
+  const after = wrap.querySelector('.slider-panel.after');
+  const before = wrap.querySelector('.slider-panel.before');
+  if (!handle || !after || !before) return;
+  let dragging = false;
+  handle.addEventListener('mousedown', () => dragging = true);
+  window.addEventListener('mouseup', () => dragging = false);
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const rect = wrap.getBoundingClientRect();
+    let pct = (e.clientX - rect.left) / rect.width * 100;
+    pct = Math.max(8, Math.min(92, pct));
+    handle.style.left = pct + '%';
+    after.style.clipPath = `inset(0 ${100-pct}% 0 0)`;
+    before.style.clipPath = `inset(0 0 0 ${pct}%)`;
+  });
+  handle.addEventListener('touchstart', () => dragging = true, {passive:true});
+  window.addEventListener('touchend', () => dragging = false);
+  window.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    const rect = wrap.getBoundingClientRect();
+    let pct = (e.touches[0].clientX - rect.left) / rect.width * 100;
+    pct = Math.max(8, Math.min(92, pct));
+    handle.style.left = pct + '%';
+    after.style.clipPath = `inset(0 ${100-pct}% 0 0)`;
+    before.style.clipPath = `inset(0 0 0 ${pct}%)`;
+  }, {passive:true});
+}
+
+function renderDrugs() {
+  if (!currentModuleId) return;
+  const d = MODULES[currentModuleId].drugs;
+  if (!d) return;
+  const container = document.getElementById('tab-drugs');
+  container.innerHTML = `
+    <table class="drug-compare">
+      <thead><tr>${d.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+      <tbody>${d.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <p style="font-size:12px;color:var(--text3);margin-top:1rem">Препараты представлены в учебных целях. Назначение — по показаниям и с учётом индивидуальных факторов.</p>
+  `;
+}
+
+renderModules('all');
+</script>
+</body>
+</html>
